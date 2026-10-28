@@ -1,0 +1,24 @@
+.mock-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 24px;
+    background-color: #111;
+    color: #fff;
+    font-size: 12px;
+}
+
+.mock-banner__view {
+    font-weight: bolder;
+    text-transform: capitalize;
+}
+
+.mock-banner__back {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.mock-banner__back:hover {
+    color: #fff;
+}

@@ -1,0 +1,39 @@
+.block-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: #fbfbf9;
+}
+
+.block-editor__label {
+    display: block;
+    color: #8a8a8e;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.block-editor__input {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.block-editor__input:focus {
+    border-color: #000;
+}
+
+.block-editor__input--long {
+    line-height: 1.5;
+    resize: none;
+}

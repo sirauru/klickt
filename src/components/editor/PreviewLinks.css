@@ -1,0 +1,77 @@
+.link-list__label {
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.link-list {
+    display: grid;
+    gap: 8px;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 14px;
+    background-color: #fff;
+    text-align: left;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.link-item:hover {
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="bold"] .link-item {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="bold"] .link-item:hover {
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .link-item {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: #1e1e22;
+}
+
+[data-theme="dark"] .link-item:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.link-item__text {
+    display: block;
+    min-width: 0;
+}
+
+.link-item__label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.link-item__note {
+    display: block;
+    overflow: hidden;
+    margin-top: 2px;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.5;
+}
+
+.link-item__arrow {
+    flex-shrink: 0;
+    font-size: 14px;
+    opacity: 0.6;
+}

@@ -1,0 +1,15 @@
+.text-block__label {
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.text-block__body {
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
+    opacity: 0.8;
+}

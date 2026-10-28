@@ -1,0 +1,138 @@
+.work__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.work__label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.work__count {
+    font-size: 11px;
+    opacity: 0.4;
+}
+
+.work__list {
+    display: grid;
+    gap: 12px;
+}
+
+.work-card {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 14px;
+    background-color: #fff;
+    text-align: left;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.work-card:hover {
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="bold"] .work-card {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="bold"] .work-card:hover {
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .work-card {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: #1e1e22;
+}
+
+[data-theme="dark"] .work-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.work-card__thumb {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 64px;
+    border-radius: 10px;
+    color: #111;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.work-card__body {
+    display: block;
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.work-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.work-card__title {
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.work-card__year {
+    flex-shrink: 0;
+    padding: 2px 6px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 9999px;
+    background-color: rgba(0, 0, 0, 0.05);
+    font-size: 10px;
+}
+
+[data-theme="dark"] .work-card__year {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.work-card__tags {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.work-card__tag {
+    padding: 2px 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 9999px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 10px;
+}
+
+[data-theme="dark"] .work-card__tag {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.work-card__cta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+
+.work-card:hover .work-card__cta {
+    opacity: 1;
+}

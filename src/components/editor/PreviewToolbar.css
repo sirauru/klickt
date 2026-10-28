@@ -1,0 +1,134 @@
+.preview-toolbar {
+    position: sticky;
+    top: 56px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    background-color: #f6f5f2;
+}
+
+.preview-toolbar__left,
+.preview-toolbar__right {
+    display: flex;
+    align-items: center;
+}
+
+.preview-toolbar__left {
+    gap: 12px;
+}
+
+.preview-toolbar__right {
+    gap: 8px;
+}
+
+/* Device switch */
+.device-switch {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: #fff;
+}
+
+.device-button {
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    color: #8a8a8e;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+    transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.device-button:hover {
+    color: #000;
+}
+
+.device-button--active,
+.device-button--active:hover {
+    background-color: #000;
+    color: #fff;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Live label */
+.preview-toolbar__live {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    color: #8a8a8e;
+    font-size: 11px;
+}
+
+.preview-toolbar__live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #30a46c;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Window dots and url */
+.window-dots {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: #fff;
+}
+
+.window-dots__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+}
+
+.window-dots__dot--red {
+    background-color: #ff5f57;
+}
+
+.window-dots__dot--yellow {
+    background-color: #ffbd2e;
+}
+
+.window-dots__dot--green {
+    background-color: #28ca42;
+}
+
+.preview-toolbar__url {
+    display: none;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: #fff;
+    color: #8a8a8e;
+    font-size: 11px;
+}
+
+@media (min-width: 640px) {
+    .preview-toolbar {
+        padding: 0 24px;
+    }
+
+    .preview-toolbar__live {
+        display: flex;
+    }
+
+    .preview-toolbar__url {
+        display: block;
+    }
+}
+
+@media (min-width: 768px) {
+    .window-dots {
+        display: flex;
+    }
+}
