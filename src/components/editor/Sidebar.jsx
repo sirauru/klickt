@@ -5,11 +5,33 @@ import BlockManager from "./BlockManager";
 import UsernameField from "./UsernameField";
 import "./Sidebar.css";
 
+const STATUS_TEXT = {
+    saving: "Saving...",
+    saved: "Saved",
+    error: "Save failed",
+};
+
+/*
+ * DOCU: Pick the status label for the sidebar footer
+ * @param {string} saveStatus - idle, saving, saved, or error
+ * @param {boolean} isPublished - Publish state
+ * @returns {string} - Label text
+ *
+ */
+const getStatusText = (saveStatus, isPublished) =>
+    STATUS_TEXT[saveStatus] || (isPublished ? "Published" : "Draft");
+
 function Sidebar({
     displayName,
     bio,
+    status,
+    location,
     onNameChange,
+    avatarPath,
+    onAvatarChange,
     onBioChange,
+    onStatusChange,
+    onLocationChange,
     themeKey,
     onThemeChange,
     blocks,
@@ -17,9 +39,13 @@ function Sidebar({
     onAddBlock,
     onRemoveBlock,
     onUpdateBlock,
+    onMoveBlock,
     onToggleSelectBlock,
     username,
+    usernameError,
     onUsernameChange,
+    saveStatus,
+    isPublished,
     onChangelog,
 }) {
     return (
@@ -28,8 +54,14 @@ function Sidebar({
                 <ProfileCard
                     displayName={displayName}
                     bio={bio}
+                    status={status}
+                    location={location}
                     onNameChange={onNameChange}
+                    avatarPath={avatarPath}
+                    onAvatarChange={onAvatarChange}
                     onBioChange={onBioChange}
+                    onStatusChange={onStatusChange}
+                    onLocationChange={onLocationChange}
                 />
                 <ThemePicker activeKey={themeKey} onChange={onThemeChange} />
                 <BlockManager
@@ -38,13 +70,16 @@ function Sidebar({
                     onAdd={onAddBlock}
                     onRemove={onRemoveBlock}
                     onUpdate={onUpdateBlock}
+                    onMove={onMoveBlock}
                     onToggleSelect={onToggleSelectBlock}
                 />
-                <UsernameField username={username} onChange={onUsernameChange} />
+                <UsernameField username={username} error={usernameError} onChange={onUsernameChange} />
             </div>
 
             <footer className="sidebar__footer">
-                <p className="sidebar__footer-text">Draft · {blocks.length} blocks</p>
+                <p className="sidebar__footer-text">
+                    {getStatusText(saveStatus, isPublished)} · {blocks.length} blocks
+                </p>
                 <button type="button" className="sidebar__changelog" onClick={onChangelog}>
                     View changelog
                 </button>
@@ -56,8 +91,14 @@ function Sidebar({
 Sidebar.propTypes = {
     displayName: PropTypes.string.isRequired,
     bio: PropTypes.string.isRequired,
+    status: PropTypes.string.isRequired,
+    location: PropTypes.string.isRequired,
     onNameChange: PropTypes.func.isRequired,
+    avatarPath: PropTypes.string.isRequired,
+    onAvatarChange: PropTypes.func.isRequired,
     onBioChange: PropTypes.func.isRequired,
+    onStatusChange: PropTypes.func.isRequired,
+    onLocationChange: PropTypes.func.isRequired,
     themeKey: PropTypes.string.isRequired,
     onThemeChange: PropTypes.func.isRequired,
     blocks: PropTypes.arrayOf(
@@ -72,9 +113,13 @@ Sidebar.propTypes = {
     onAddBlock: PropTypes.func.isRequired,
     onRemoveBlock: PropTypes.func.isRequired,
     onUpdateBlock: PropTypes.func.isRequired,
+    onMoveBlock: PropTypes.func.isRequired,
     onToggleSelectBlock: PropTypes.func.isRequired,
     username: PropTypes.string.isRequired,
+    usernameError: PropTypes.string,
     onUsernameChange: PropTypes.func.isRequired,
+    saveStatus: PropTypes.string.isRequired,
+    isPublished: PropTypes.bool.isRequired,
     onChangelog: PropTypes.func.isRequired,
 };
 

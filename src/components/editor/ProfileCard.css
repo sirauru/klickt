@@ -105,3 +105,18 @@
 .profile-card__saved {
     color: #30a46c;
 }
+
+.profile-card__split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.profile-card__input--small {
+    font-size: 13px;
+}
+
+.profile-card__error {
+    color: #e5484d;
+    font-size: 11px;
+}

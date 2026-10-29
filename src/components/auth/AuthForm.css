@@ -1,0 +1,138 @@
+.auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    background-color: var(--shell);
+}
+
+.auth__card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+}
+
+.auth__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.auth__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: #000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth__name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.auth__title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.auth__subtitle {
+    margin-top: 4px;
+    color: #8a8a8e;
+    font-size: 13px;
+}
+
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.auth__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.auth__message {
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.auth__message--error {
+    border-color: #ffc2c2;
+    background-color: #ffe9e9;
+    color: #e5484d;
+}
+
+.auth__message--info {
+    border-color: #c2e9cf;
+    background-color: #e6f5ec;
+    color: #0a7d33;
+}
+
+.auth__submit {
+    height: 40px;
+    border-radius: 9999px;
+    background-color: #000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s;
+}
+
+.auth__submit:hover {
+    background-color: #222;
+}
+
+.auth__submit:disabled {
+    opacity: 0.6;
+}
+
+.auth__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #8a8a8e;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.auth__divider::before,
+.auth__divider::after {
+    content: "";
+    flex: 1 1 0%;
+    height: 1px;
+    background-color: var(--border);
+}
+
+.auth__switch {
+    margin-top: 20px;
+    color: #8a8a8e;
+    font-size: 12px;
+    text-align: center;
+}
+
+.auth__switch a {
+    color: #111;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}

@@ -4,7 +4,7 @@ import PreviewBlocks from "./PreviewBlocks";
 import { SITE_DOMAIN } from "@/data/siteData";
 import "./PreviewFrame.css";
 
-function PreviewFrame({ device, themeKey, theme, displayName, bio, username, blocks, onNotify }) {
+function PreviewFrame({ device, themeKey, theme, displayName, bio, status, location, avatarPath, username, blocks, onNotify }) {
     const isMobile = device === "mobile";
 
     const frameStyle = {
@@ -24,35 +24,9 @@ function PreviewFrame({ device, themeKey, theme, displayName, bio, username, blo
             {isMobile && <span className="preview-frame__notch"></span>}
 
             <div className={isMobile ? "preview-frame__content--mobile" : ""}>
-                <PreviewHero displayName={displayName} bio={bio} />
+                <PreviewHero displayName={displayName} bio={bio} status={status} location={location} avatarPath={avatarPath} />
 
                 <div className="preview-frame__body">
-                    <div className="preview-actions">
-                        <button
-                            type="button"
-                            className="preview-actions__main"
-                            onClick={() => onNotify("Contact link clicked (mock)")}
-                        >
-                            <span>↗</span> Get in touch
-                        </button>
-                        <button
-                            type="button"
-                            className="preview-actions__social"
-                            aria-label="X profile"
-                            onClick={() => onNotify("X profile (mock)")}
-                        >
-                            𝕏
-                        </button>
-                        <button
-                            type="button"
-                            className="preview-actions__social"
-                            aria-label="Instagram"
-                            onClick={() => onNotify("Instagram (mock)")}
-                        >
-                            ◎
-                        </button>
-                    </div>
-
                     <PreviewBlocks blocks={blocks} onNotify={onNotify} />
 
                     <footer className="preview-footer">
@@ -78,6 +52,9 @@ PreviewFrame.propTypes = {
     }).isRequired,
     displayName: PropTypes.string.isRequired,
     bio: PropTypes.string.isRequired,
+    status: PropTypes.string,
+    location: PropTypes.string,
+    avatarPath: PropTypes.string,
     username: PropTypes.string.isRequired,
     blocks: PropTypes.array.isRequired,
     onNotify: PropTypes.func.isRequired,

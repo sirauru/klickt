@@ -21,7 +21,6 @@ function ThemePicker({ activeKey, onChange }) {
                     <span className="theme-option__swatch" style={swatchStyle}>
                         <span className={`theme-option__dot theme-option__dot--${key}`}></span>
                     </span>
-                    {isActive && <span className="theme-option__pulse"></span>}
                 </span>
                 <span className="theme-option__label">{theme.label}</span>
                 <span className="theme-option__note">{theme.note}</span>

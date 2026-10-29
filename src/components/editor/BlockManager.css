@@ -153,3 +153,42 @@
         opacity: 1;
     }
 }
+
+.block-item__grip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 28px;
+    border-radius: 6px;
+    touch-action: none;
+}
+
+.block-item__grip:focus-visible {
+    outline: 2px solid #000;
+}
+
+.block-item--dragging {
+    opacity: 0.5;
+}
+
+.block-item--drop-before,
+.block-item--drop-before:hover {
+    box-shadow: 0 -3px 0 0 #000;
+}
+
+.block-item--drop-after,
+.block-item--drop-after:hover {
+    box-shadow: 0 3px 0 0 #000;
+}
+
+.quick-add__icon {
+    display: flex;
+    font-size: inherit;
+}
+
+.quick-add__label {
+    font-size: 10px;
+    letter-spacing: 0;
+}

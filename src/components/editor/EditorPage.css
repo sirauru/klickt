@@ -21,3 +21,24 @@
         flex-direction: row;
     }
 }
+
+.editor__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100vh;
+    color: #6b6b6e;
+    font-size: 13px;
+}
+
+.editor__retry {
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 9999px;
+    background-color: #000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+}

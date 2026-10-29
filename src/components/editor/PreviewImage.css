@@ -32,3 +32,24 @@
     font-size: 11px;
     opacity: 0.6;
 }
+
+.image-block__frame {
+    overflow: hidden;
+}
+
+.image-block__frame--filled {
+    aspect-ratio: auto;
+    background-image: none;
+}
+
+.image-block__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+}
+
+.image-block__icon {
+    opacity: 0.4;
+}

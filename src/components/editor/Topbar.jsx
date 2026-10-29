@@ -1,8 +1,34 @@
 import PropTypes from "prop-types";
+import UserMenu from "./UserMenu";
+import Icon from "@/components/ui/Icon";
 import { NAV_ITEMS, SITE_NAME } from "@/data/siteData";
 import "./Topbar.css";
 
-function Topbar({ activeView, isPublished, isPreviewOpen, onNavChange, onTogglePreview, onPublish }) {
+function Topbar({
+    activeView,
+    isPublished,
+    isPreviewOpen,
+    publishState,
+    pageHref,
+    onNavChange,
+    onTogglePreview,
+    onPublish,
+    onCopyLink,
+    onUnpublish,
+}) {
+    const isPublishing = publishState === "publishing";
+    const isCopied = publishState === "copied";
+
+    let publishLabel = "Publish";
+    let handlePublishClick = onPublish;
+
+    if (isPublished) {
+        publishLabel = isCopied ? "Link copied" : "Copy link";
+        handlePublishClick = onCopyLink;
+    } else if (isPublishing) {
+        publishLabel = "Publishing...";
+    }
+
     const navButtons = NAV_ITEMS.map((item) => (
         <button
             key={item}
@@ -41,19 +67,22 @@ function Topbar({ activeView, isPublished, isPreviewOpen, onNavChange, onToggleP
                             {isPreviewOpen ? "Close Preview" : "Preview"}
                         </span>
                         <span className="preview-button__label preview-button__label--narrow">Preview</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                            <circle cx="12" cy="12" r="3" />
-                        </svg>
+                        <Icon name="eye" size={14} />
                     </button>
 
                     <button
                         type="button"
                         className={`publish-button ${isPublished ? "publish-button--done" : ""}`}
-                        onClick={onPublish}
+                        disabled={isPublishing}
+                        aria-busy={isPublishing}
+                        onClick={handlePublishClick}
                     >
-                        {isPublished ? "Published ✓" : "Publish"}
+                        {isPublishing && <span className="publish-button__spinner"></span>}
+                        {isPublished && <Icon name={isCopied ? "check" : "link"} size={14} />}
+                        {publishLabel}
                     </button>
+
+                    <UserMenu pageHref={pageHref} isPublished={isPublished} onUnpublish={onUnpublish} />
                 </div>
             </div>
         </header>
@@ -64,9 +93,13 @@ Topbar.propTypes = {
     activeView: PropTypes.string.isRequired,
     isPublished: PropTypes.bool.isRequired,
     isPreviewOpen: PropTypes.bool.isRequired,
+    publishState: PropTypes.string.isRequired,
+    pageHref: PropTypes.string,
     onNavChange: PropTypes.func.isRequired,
     onTogglePreview: PropTypes.func.isRequired,
     onPublish: PropTypes.func.isRequired,
+    onCopyLink: PropTypes.func.isRequired,
+    onUnpublish: PropTypes.func.isRequired,
 };
 
 export default Topbar;

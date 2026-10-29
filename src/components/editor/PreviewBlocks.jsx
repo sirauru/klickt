@@ -4,7 +4,9 @@ import PreviewVideo from "./PreviewVideo";
 import PreviewLinks from "./PreviewLinks";
 import PreviewText from "./PreviewText";
 import PreviewImage from "./PreviewImage";
-import { splitList } from "@/lib/splitList";
+import { parseLinks } from "@/lib/parseLinks";
+import { guessLabel } from "@/lib/linkLabel";
+import { toSafeUrl } from "@/lib/safeUrl";
 import "./PreviewBlocks.css";
 
 /*
@@ -40,9 +42,9 @@ const groupBlocks = (blocks) => {
     return groups;
 };
 
-function PreviewBlocks({ blocks, onNotify }) {
+function PreviewBlocks({ blocks, isLive = false, onNotify }) {
     if (blocks.length === 0) {
-        return <p className="preview-empty">No blocks yet. Add one from the sidebar.</p>;
+        return isLive ? null : <p className="preview-empty">No blocks yet. Add one from the sidebar.</p>;
     }
 
     const sections = groupBlocks(blocks).map((group) => {
@@ -50,13 +52,15 @@ function PreviewBlocks({ blocks, onNotify }) {
 
         switch (group.type) {
             case "project":
-                return <PreviewWork key={group.key} items={group.items} onNotify={onNotify} />;
+                return <PreviewWork key={group.key} items={group.items} isLive={isLive} onNotify={onNotify} />;
             case "youtube":
                 return (
                     <PreviewVideo
                         key={group.key}
                         title={first.title}
-                        details={first.content}
+                        details={first.meta}
+                        url={first.url}
+                        isLive={isLive}
                         onNotify={onNotify}
                     />
                 );
@@ -65,7 +69,12 @@ function PreviewBlocks({ blocks, onNotify }) {
                     <PreviewLinks
                         key={group.key}
                         title={first.title}
-                        items={splitList(first.content).map((label) => ({ label, note: "" }))}
+                        items={parseLinks(first.content).map((item) => ({
+                            label: item.label,
+                            note: "",
+                            href: item.url,
+                        }))}
+                        isLive={isLive}
                         onNotify={onNotify}
                     />
                 );
@@ -74,12 +83,19 @@ function PreviewBlocks({ blocks, onNotify }) {
                     <PreviewLinks
                         key={group.key}
                         title=""
-                        items={[{ label: first.title || "Untitled link", note: first.content }]}
+                        items={[
+                            {
+                                label: first.title || guessLabel(first.url) || "Untitled link",
+                                note: first.content,
+                                href: toSafeUrl(first.url),
+                            },
+                        ]}
+                        isLive={isLive}
                         onNotify={onNotify}
                     />
                 );
             case "image":
-                return <PreviewImage key={group.key} title={first.title} caption={first.content} />;
+                return <PreviewImage key={group.key} title={first.title} caption={first.content} imagePath={first.imagePath} />;
             default:
                 return <PreviewText key={group.key} title={first.title} content={first.content} />;
         }
@@ -97,7 +113,8 @@ PreviewBlocks.propTypes = {
             content: PropTypes.string.isRequired,
         })
     ).isRequired,
-    onNotify: PropTypes.func.isRequired,
+    isLive: PropTypes.bool,
+    onNotify: PropTypes.func,
 };
 
 export default PreviewBlocks;

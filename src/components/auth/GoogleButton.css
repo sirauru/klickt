@@ -1,0 +1,18 @@
+.google-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s;
+}
+
+.google-button:hover {
+    background-color: #f6f5f2;
+}

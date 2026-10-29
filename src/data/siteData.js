@@ -39,46 +39,85 @@ export const THEMES = {
 };
 
 export const QUICK_ADD = [
-    { label: "Link", icon: "↗", type: "link" },
-    { label: "Project", icon: "◧", type: "project" },
-    { label: "Text", icon: "T", type: "text" },
-    { label: "YouTube", icon: "▶", type: "youtube" },
-    { label: "Image", icon: "◫", type: "image" },
+    { label: "Link", icon: "link", type: "link" },
+    { label: "Project", icon: "folder", type: "project" },
+    { label: "Text", icon: "type", type: "text" },
+    { label: "YouTube", icon: "youtube", type: "youtube" },
+    { label: "Image", icon: "image", type: "image" },
 ];
 
 export const BLOCK_ICONS = {
-    project: "◧",
-    youtube: "▶",
-    links: "↗",
-    link: "↗",
-    image: "◫",
-    text: "T",
+    project: "folder",
+    youtube: "youtube",
+    links: "link",
+    link: "link",
+    image: "image",
+    text: "type",
 };
 
 export const BLOCK_DEFAULTS = {
-    link: { title: "New Link", content: "https://example.com", meta: "" },
-    project: { title: "New Project", content: "Next.js, React", meta: "2026" },
-    text: { title: "About", content: "Write something about yourself.", meta: "" },
-    youtube: { title: "New Video", content: "0 views · just now", meta: "" },
-    image: { title: "New Image", content: "Image caption", meta: "" },
-    links: { title: "New Links", content: "GitHub, LinkedIn", meta: "" },
+    link: { title: "", content: "", meta: "", url: "https://example.com" },
+    project: { title: "New Project", content: "Next.js, React", meta: "2026", url: "" },
+    text: { title: "About", content: "Write something about yourself.", meta: "", url: "" },
+    youtube: { title: "", content: "", meta: "", url: "" },
+    image: { title: "New Image", content: "Image caption", meta: "", url: "" },
+    links: {
+        title: "Find me online",
+        content: "|https://github.com/\n|https://www.linkedin.com/",
+        meta: "",
+        url: "",
+    },
 };
 
 export const BLOCK_FIELDS = {
-    link: { content: "URL", meta: null },
-    project: { content: "Tags (comma separated)", meta: "Year" },
-    text: { content: "Text", meta: null },
-    youtube: { content: "Details", meta: null },
-    image: { content: "Caption", meta: null },
-    links: { content: "Links (comma separated)", meta: null },
+    link: {
+        urlFirst: true,
+        url: "Paste a link",
+        title: "Title (optional, auto from the link)",
+        content: "Description (optional)",
+    },
+    project: {
+        image: "Thumbnail (optional)",
+        imageHint: "Shown on the project card. Without one, a color tile is used.",
+        content: "Tags (comma separated)",
+        meta: "Year",
+        url: "Project link (optional)",
+        urlHint: "GitHub repo, live site, or a demo video.",
+        urlLast: true,
+    },
+    text: { content: "Text", long: true },
+    youtube: {
+        urlFirst: true,
+        url: "Paste a YouTube link",
+        title: "Title (auto-filled)",
+        meta: "Channel (auto-filled)",
+    },
+    image: {
+        image: "Image",
+        imageHint: "PNG, JPG, or WebP. Resized and saved automatically.",
+        content: "Caption",
+    },
+    links: { editor: "links" },
 };
 
 export const PROJECT_COLORS = ["#E8E6FF", "#FFE9D6", "#D6F5E6", "#FFF1B8", "#FFD9E4"];
 
-export const INITIAL_BLOCKS = [
-    { id: "1", type: "project", title: "TaskFlow — Project Tracker", content: "React, Node.js", meta: "2025" },
-    { id: "2", type: "project", title: "Inventory API — Spring Boot", content: "Java, MySQL", meta: "2024" },
-    { id: "3", type: "project", title: "BookLink — Booking System", content: "PHP, MySQL", meta: "2023" },
-    { id: "4", type: "youtube", title: "How I built a REST API in 30 minutes", content: "12k views · 3 months ago", meta: "" },
-    { id: "5", type: "links", title: "Contact Links", content: "GitHub, LinkedIn, Email", meta: "" },
+export const SAMPLE_BLOCKS = [
+    { type: "project", title: "TaskFlow — Project Tracker", content: "React, Node.js", meta: "2025", url: "" },
+    { type: "project", title: "Inventory API — Spring Boot", content: "Java, MySQL", meta: "2024", url: "" },
+    { type: "project", title: "BookLink — Booking System", content: "PHP, MySQL", meta: "2023", url: "" },
+    { type: "youtube", title: "How I built a REST API in 30 minutes", content: "", meta: "12k views · 3 months ago", url: "" },
+    {
+        type: "links",
+        title: "Contact Links",
+        content: "GitHub | https://github.com\nLinkedIn | https://www.linkedin.com\nEmail | you@example.com",
+        meta: "",
+        url: "",
+    },
 ];
+
+export const BLOCK_LIMITS = { title: 200, content: 2000, meta: 50, url: 500 };
+
+export const PROFILE_LIMITS = { name: 80, bio: 120, status: 40, location: 60 };
+
+export const MAX_BLOCKS = 30;

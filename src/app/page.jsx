@@ -1,7 +1,7 @@
-import EditorPage from "@/components/editor/EditorPage";
+import { redirect } from "next/navigation";
 
 function Page() {
-    return <EditorPage />;
+    redirect("/dashboard");
 }
 
 export default Page;

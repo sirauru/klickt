@@ -1,11 +1,10 @@
 import PropTypes from "prop-types";
 import PreviewToolbar from "./PreviewToolbar";
 import PreviewFrame from "./PreviewFrame";
-import PreviewChip from "./PreviewChip";
 import { THEMES } from "@/data/siteData";
 import "./PreviewPanel.css";
 
-function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, username, blocks, onNotify }) {
+function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, status, location, avatarPath, username, blocks, onNotify }) {
     const theme = THEMES[themeKey];
 
     return (
@@ -20,6 +19,9 @@ function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, user
                         theme={theme}
                         displayName={displayName}
                         bio={bio}
+                        status={status}
+                        location={location}
+                        avatarPath={avatarPath}
                         username={username}
                         blocks={blocks}
                         onNotify={onNotify}
@@ -27,7 +29,6 @@ function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, user
                 </div>
             </div>
 
-            <PreviewChip device={device} themeLabel={theme.label} />
         </main>
     );
 }
@@ -38,6 +39,9 @@ PreviewPanel.propTypes = {
     themeKey: PropTypes.string.isRequired,
     displayName: PropTypes.string.isRequired,
     bio: PropTypes.string.isRequired,
+    status: PropTypes.string,
+    location: PropTypes.string,
+    avatarPath: PropTypes.string,
     username: PropTypes.string.isRequired,
     blocks: PropTypes.array.isRequired,
     onNotify: PropTypes.func.isRequired,

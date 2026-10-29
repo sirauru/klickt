@@ -136,3 +136,13 @@
 .work-card:hover .work-card__cta {
     opacity: 1;
 }
+
+.work-card__thumb {
+    overflow: hidden;
+}
+
+.work-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

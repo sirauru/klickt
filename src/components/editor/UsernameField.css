@@ -53,3 +53,16 @@
     color: #8a8a8e;
     font-size: 10px;
 }
+
+.username-field__row--error {
+    border-color: #e5484d;
+}
+
+.username-field__dot--error {
+    background-color: #e5484d;
+}
+
+.username-field__hint--error {
+    color: #e5484d;
+    font-size: 11px;
+}

@@ -1,20 +1,23 @@
 import PropTypes from "prop-types";
+import ActionTarget from "./ActionTarget";
+import Icon from "@/components/ui/Icon";
 import "./PreviewLinks.css";
 
-function PreviewLinks({ title, items, onNotify }) {
+function PreviewLinks({ title, items, isLive = false, onNotify }) {
     const buttons = items.map((item, index) => (
         <li key={`${item.label}-${index}`}>
-            <button
-                type="button"
+            <ActionTarget
                 className="link-item"
-                onClick={() => onNotify(`${item.label} clicked (mock)`)}
+                href={isLive ? item.href : ""}
+                isLive={isLive}
+                onClick={() => onNotify && onNotify(`${item.label} clicked (mock)`)}
             >
                 <span className="link-item__text">
                     <span className="link-item__label">{item.label}</span>
                     {item.note && <span className="link-item__note">{item.note}</span>}
                 </span>
-                <span className="link-item__arrow">↗</span>
-            </button>
+                <span className="link-item__arrow"><Icon name="arrow-up-right" size={16} /></span>
+            </ActionTarget>
         </li>
     ));
 
@@ -32,9 +35,11 @@ PreviewLinks.propTypes = {
         PropTypes.shape({
             label: PropTypes.string.isRequired,
             note: PropTypes.string,
+            href: PropTypes.string,
         })
     ).isRequired,
-    onNotify: PropTypes.func.isRequired,
+    isLive: PropTypes.bool,
+    onNotify: PropTypes.func,
 };
 
 export default PreviewLinks;
