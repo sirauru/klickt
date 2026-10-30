@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Topbar from "./Topbar";
-import MockBanner from "./MockBanner";
 import Toast from "./Toast";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Sidebar from "./Sidebar";
 import PreviewPanel from "./PreviewPanel";
-import { BLOCK_DEFAULTS, BLOCK_LIMITS, MAX_BLOCKS, PROFILE_LIMITS, SITE_DOMAIN } from "@/data/siteData";
+import { BLOCK_DEFAULTS, BLOCK_LABELS, BLOCK_LIMITS, MAX_BLOCKS, PROFILE_LIMITS, SITE_DOMAIN } from "@/data/siteData";
 import { createClient } from "@/lib/supabase/client";
 import { createDefaultPage, loadPage, savePage } from "@/lib/pageApi";
 import { copyText } from "@/lib/clipboard";
+import { getBlockTitle } from "@/lib/linkLabel";
 import { removeImage } from "@/lib/imageApi";
 import { USERNAME_MAX_LENGTH, validateUsername } from "@/lib/validators";
 import "./EditorPage.css";
@@ -23,8 +24,20 @@ const SAVE_DELAY_MS = 800;
  * @returns {string} - Snapshot string
  *
  */
-const buildSnapshot = ({ displayName, bio, status, location, avatarPath, username, themeKey, isPublished, blocks }) =>
+const buildSnapshot = ({
+    displayName,
+    bio,
+    status,
+    location,
+    contact,
+    avatarPath,
+    username,
+    themeKey,
+    isPublished,
+    blocks,
+}) =>
     JSON.stringify({
+        contact,
         avatarPath,
         displayName,
         bio,
@@ -44,11 +57,39 @@ const buildSnapshot = ({ displayName, bio, status, location, avatarPath, usernam
         })),
     });
 
+/*
+ * DOCU: Build the texts of the confirmation dialog
+ * @param {Object} action - Pending action shaped as { kind, id }
+ * @param {Array} blocks - Current blocks
+ * @returns {{title: string, message: string, confirmLabel: string}} - Dialog texts
+ *
+ */
+const getConfirmContent = (action, blocks) => {
+    if (action.kind === "unpublish") {
+        return {
+            title: "Unpublish your page?",
+            message: "Visitors will see \"Page not found\" until you publish again. Your content stays saved.",
+            confirmLabel: "Unpublish",
+        };
+    }
+
+    const block = blocks.find((item) => item.id === action.id);
+    const name = block ? getBlockTitle(block) : "This block";
+    const imageNote = block && block.imagePath ? " Its uploaded image will be deleted too." : "";
+
+    return {
+        title: "Delete this block?",
+        message: `"${name}" will be removed from your page.${imageNote} This cannot be undone.`,
+        confirmLabel: "Delete",
+    };
+};
+
 function EditorPage() {
     const router = useRouter();
 
     const [loadStatus, setLoadStatus] = useState("loading");
     const [saveStatus, setSaveStatus] = useState("idle");
+    const [publishState, setPublishState] = useState("idle");
     const [userId, setUserId] = useState(null);
 
     const [device, setDevice] = useState("mobile");
@@ -58,15 +99,14 @@ function EditorPage() {
     const [status, setStatus] = useState("");
     const [avatarPath, setAvatarPath] = useState("");
     const [location, setLocation] = useState("");
+    const [contact, setContact] = useState("");
     const [username, setUsername] = useState("");
     const [usernameError, setUsernameError] = useState("");
     const [blocks, setBlocks] = useState([]);
     const [selectedBlockId, setSelectedBlockId] = useState(null);
-    const [activeView, setActiveView] = useState("dashboard");
     const [isPublished, setIsPublished] = useState(false);
-    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
     const [toast, setToast] = useState(null);
-    const [publishState, setPublishState] = useState("idle");
+    const [confirmAction, setConfirmAction] = useState(null);
 
     const loadStartedRef = useRef(false);
     const lastSavedRef = useRef("");
@@ -110,6 +150,7 @@ function EditorPage() {
                 setStatus(page.status);
                 setAvatarPath(page.avatarPath);
                 setLocation(page.location);
+                setContact(page.contact);
                 setUsername(page.username);
                 setThemeKey(page.themeKey);
                 setIsPublished(page.isPublished);
@@ -131,7 +172,18 @@ function EditorPage() {
             return;
         }
 
-        const page = { displayName, bio, status, location, avatarPath, username, themeKey, isPublished, blocks };
+        const page = {
+            displayName,
+            bio,
+            status,
+            location,
+            contact,
+            avatarPath,
+            username,
+            themeKey,
+            isPublished,
+            blocks,
+        };
         const snapshot = buildSnapshot(page);
 
         if (snapshot === lastSavedRef.current) {
@@ -172,7 +224,20 @@ function EditorPage() {
         }, SAVE_DELAY_MS);
 
         return () => clearTimeout(timer);
-    }, [displayName, bio, status, location, avatarPath, username, themeKey, isPublished, blocks, loadStatus, userId]);
+    }, [
+        displayName,
+        bio,
+        status,
+        location,
+        contact,
+        avatarPath,
+        username,
+        themeKey,
+        isPublished,
+        blocks,
+        loadStatus,
+        userId,
+    ]);
 
     useEffect(() => {
         if (!toast) {
@@ -221,20 +286,8 @@ function EditorPage() {
         setToast("Unpublished. The page is private again.");
     };
 
-    const handleNavChange = (view) => {
-        const label = view.charAt(0).toUpperCase() + view.slice(1);
-
-        setActiveView(view);
-        setToast(`${label} — mock view`);
-    };
-
-    const handleBackToEditor = () => {
-        setActiveView("dashboard");
-    };
-
     const handleDeviceChange = (nextDevice) => {
         setDevice(nextDevice);
-        setToast(`${nextDevice} preview`);
     };
 
     const handleThemeChange = (nextThemeKey, label) => {
@@ -248,6 +301,10 @@ function EditorPage() {
 
     const handleStatusChange = (value) => {
         setStatus(value.slice(0, PROFILE_LIMITS.status));
+    };
+
+    const handleContactChange = (value) => {
+        setContact(value.slice(0, PROFILE_LIMITS.contact));
     };
 
     const handleLocationChange = (value) => {
@@ -268,9 +325,9 @@ function EditorPage() {
         const defaults = BLOCK_DEFAULTS[type] || BLOCK_DEFAULTS.text;
         const id = crypto.randomUUID();
 
-        setBlocks((current) => [...current, { id, type, ...defaults }]);
+        setBlocks((current) => [...current, { id, type, imagePath: "", ...defaults }]);
         setSelectedBlockId(id);
-        setToast(`+ ${defaults.title} added`);
+        setToast(`${BLOCK_LABELS[type] || "Block"} block added`);
     };
 
     const handleRemoveBlock = (id) => {
@@ -279,6 +336,7 @@ function EditorPage() {
         if (removed && removed.imagePath) {
             removeImage(createClient(), removed.imagePath);
         }
+
         setBlocks((current) => current.filter((block) => block.id !== id));
         setToast("Block removed");
     };
@@ -313,18 +371,18 @@ function EditorPage() {
 
     /*
      * DOCU: Update one field of a block and cut the value to the database limit
+     * Fields without a limit, such as imagePath, are stored as they are.
      * @param {string} id - Block id
-     * @param {string} field - Field name (title, content, meta, or url)
+     * @param {string} field - Field name (title, content, meta, url, or imagePath)
      * @param {string} value - New field value
      *
      */
     const handleUpdateBlock = (id, field, value) => {
         const limit = BLOCK_LIMITS[field];
+        const nextValue = limit ? value.slice(0, limit) : value;
 
         setBlocks((current) =>
-            current.map((block) =>
-                block.id === id ? { ...block, [field]: value.slice(0, limit) } : block
-            )
+            current.map((block) => (block.id === id ? { ...block, [field]: nextValue } : block))
         );
     };
 
@@ -355,7 +413,18 @@ function EditorPage() {
 
         setPublishState("publishing");
 
-        const page = { displayName, bio, status, location, avatarPath, username, themeKey, isPublished: true, blocks };
+        const page = {
+            displayName,
+            bio,
+            status,
+            location,
+            contact,
+            avatarPath,
+            username,
+            themeKey,
+            isPublished: true,
+            blocks,
+        };
 
         try {
             await saveChainRef.current;
@@ -385,13 +454,32 @@ function EditorPage() {
         }
     };
 
-    const handleTogglePreview = () => {
-        setToast(isPreviewOpen ? "Closed preview overlay" : "Opened full preview (mock)");
-        setIsPreviewOpen((current) => !current);
+    const handleRequestRemoveBlock = (id) => {
+        setConfirmAction({ kind: "delete-block", id });
     };
 
-    const handleChangelog = () => {
-        setToast("Changelog: +3 blocks edited (mock)");
+    const handleRequestUnpublish = () => {
+        setConfirmAction({ kind: "unpublish" });
+    };
+
+    const handleCancelConfirm = () => {
+        setConfirmAction(null);
+    };
+
+    /*
+     * DOCU: Run the action the user confirmed in the dialog, then close it
+     *
+     */
+    const handleConfirm = () => {
+        const action = confirmAction;
+
+        setConfirmAction(null);
+
+        if (action.kind === "delete-block") {
+            handleRemoveBlock(action.id);
+        } else if (action.kind === "unpublish") {
+            handleUnpublish();
+        }
     };
 
     const canOpenPage = isPublished && saveStatus !== "saving" && !usernameError && !validateUsername(username);
@@ -419,21 +507,13 @@ function EditorPage() {
     return (
         <div className="editor">
             <Topbar
-                activeView={activeView}
                 isPublished={isPublished}
-                isPreviewOpen={isPreviewOpen}
-                pageHref={pageHref}
                 publishState={publishState}
-                onCopyLink={handleCopyLink}
-                onUnpublish={handleUnpublish}
-                onNavChange={handleNavChange}
-                onTogglePreview={handleTogglePreview}
+                pageHref={pageHref}
                 onPublish={handlePublish}
+                onCopyLink={handleCopyLink}
+                onUnpublish={handleRequestUnpublish}
             />
-
-            {activeView !== "dashboard" && (
-                <MockBanner view={activeView} onBack={handleBackToEditor} />
-            )}
 
             <div className="editor__body">
                 <Sidebar
@@ -441,18 +521,20 @@ function EditorPage() {
                     bio={bio}
                     status={status}
                     location={location}
-                    onNameChange={handleNameChange}
+                    contact={contact}
                     avatarPath={avatarPath}
+                    onNameChange={handleNameChange}
                     onAvatarChange={setAvatarPath}
                     onBioChange={setBio}
                     onStatusChange={handleStatusChange}
                     onLocationChange={handleLocationChange}
+                    onContactChange={handleContactChange}
                     themeKey={themeKey}
                     onThemeChange={handleThemeChange}
                     blocks={blocks}
                     selectedBlockId={selectedBlockId}
                     onAddBlock={handleAddBlock}
-                    onRemoveBlock={handleRemoveBlock}
+                    onRemoveBlock={handleRequestRemoveBlock}
                     onUpdateBlock={handleUpdateBlock}
                     onMoveBlock={handleMoveBlock}
                     onToggleSelectBlock={handleToggleSelectBlock}
@@ -461,7 +543,6 @@ function EditorPage() {
                     onUsernameChange={handleUsernameChange}
                     saveStatus={saveStatus}
                     isPublished={isPublished}
-                    onChangelog={handleChangelog}
                 />
 
                 <PreviewPanel
@@ -472,14 +553,23 @@ function EditorPage() {
                     bio={bio}
                     status={status}
                     location={location}
+                    avatarPath={avatarPath}
+                    contact={contact}
                     username={username}
                     blocks={blocks}
-                    avatarPath={avatarPath}
-                    onNotify={setToast}
                 />
             </div>
 
             <Toast message={toast} />
+
+            {confirmAction && (
+                <ConfirmDialog
+                    {...getConfirmContent(confirmAction, blocks)}
+                    isDanger={confirmAction.kind === "delete-block"}
+                    onConfirm={handleConfirm}
+                    onCancel={handleCancelConfirm}
+                />
+            )}
         </div>
     );
 }

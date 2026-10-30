@@ -4,18 +4,9 @@ import Icon from "@/components/ui/Icon";
 import { NAV_ITEMS, SITE_NAME } from "@/data/siteData";
 import "./Topbar.css";
 
-function Topbar({
-    activeView,
-    isPublished,
-    isPreviewOpen,
-    publishState,
-    pageHref,
-    onNavChange,
-    onTogglePreview,
-    onPublish,
-    onCopyLink,
-    onUnpublish,
-}) {
+const CURRENT_VIEW = "dashboard";
+
+function Topbar({ isPublished, publishState, pageHref, onPublish, onCopyLink, onUnpublish }) {
     const isPublishing = publishState === "publishing";
     const isCopied = publishState === "copied";
 
@@ -31,12 +22,14 @@ function Topbar({
 
     const navButtons = NAV_ITEMS.map((item) => (
         <button
-            key={item}
+            key={item.key}
             type="button"
-            className={`nav-button ${activeView === item ? "nav-button--active" : ""}`}
-            onClick={() => onNavChange(item)}
+            disabled={!item.enabled}
+            className={`nav-button ${item.key === CURRENT_VIEW ? "nav-button--active" : ""}`}
+            aria-current={item.key === CURRENT_VIEW ? "page" : undefined}
+            title={item.enabled ? undefined : "Coming soon"}
         >
-            {item}
+            {item.key}
         </button>
     ));
 
@@ -60,18 +53,6 @@ function Topbar({
                 <div className="topbar__actions">
                     <button
                         type="button"
-                        className={`preview-button ${isPreviewOpen ? "preview-button--active" : ""}`}
-                        onClick={onTogglePreview}
-                    >
-                        <span className="preview-button__label preview-button__label--wide">
-                            {isPreviewOpen ? "Close Preview" : "Preview"}
-                        </span>
-                        <span className="preview-button__label preview-button__label--narrow">Preview</span>
-                        <Icon name="eye" size={14} />
-                    </button>
-
-                    <button
-                        type="button"
                         className={`publish-button ${isPublished ? "publish-button--done" : ""}`}
                         disabled={isPublishing}
                         aria-busy={isPublishing}
@@ -90,13 +71,9 @@ function Topbar({
 }
 
 Topbar.propTypes = {
-    activeView: PropTypes.string.isRequired,
     isPublished: PropTypes.bool.isRequired,
-    isPreviewOpen: PropTypes.bool.isRequired,
     publishState: PropTypes.string.isRequired,
     pageHref: PropTypes.string,
-    onNavChange: PropTypes.func.isRequired,
-    onTogglePreview: PropTypes.func.isRequired,
     onPublish: PropTypes.func.isRequired,
     onCopyLink: PropTypes.func.isRequired,
     onUnpublish: PropTypes.func.isRequired,

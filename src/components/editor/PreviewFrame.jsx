@@ -1,10 +1,11 @@
 import PropTypes from "prop-types";
 import PreviewHero from "./PreviewHero";
 import PreviewBlocks from "./PreviewBlocks";
+import PreviewContact from "./PreviewContact";
 import { SITE_DOMAIN } from "@/data/siteData";
 import "./PreviewFrame.css";
 
-function PreviewFrame({ device, themeKey, theme, displayName, bio, status, location, avatarPath, username, blocks, onNotify }) {
+function PreviewFrame({ device, themeKey, theme, displayName, bio, status, location, avatarPath, contact, username, blocks }) {
     const isMobile = device === "mobile";
 
     const frameStyle = {
@@ -27,7 +28,9 @@ function PreviewFrame({ device, themeKey, theme, displayName, bio, status, locat
                 <PreviewHero displayName={displayName} bio={bio} status={status} location={location} avatarPath={avatarPath} />
 
                 <div className="preview-frame__body">
-                    <PreviewBlocks blocks={blocks} onNotify={onNotify} />
+                    <PreviewContact contact={contact} />
+
+                    <PreviewBlocks blocks={blocks} />
 
                     <footer className="preview-footer">
                         <p className="preview-footer__text">
@@ -55,9 +58,9 @@ PreviewFrame.propTypes = {
     status: PropTypes.string,
     location: PropTypes.string,
     avatarPath: PropTypes.string,
+    contact: PropTypes.string,
     username: PropTypes.string.isRequired,
     blocks: PropTypes.array.isRequired,
-    onNotify: PropTypes.func.isRequired,
 };
 
 export default PreviewFrame;

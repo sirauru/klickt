@@ -4,8 +4,8 @@ import PreviewVideo from "./PreviewVideo";
 import PreviewLinks from "./PreviewLinks";
 import PreviewText from "./PreviewText";
 import PreviewImage from "./PreviewImage";
-import { parseLinks } from "@/lib/parseLinks";
 import { guessLabel } from "@/lib/linkLabel";
+import { parseLinks } from "@/lib/parseLinks";
 import { toSafeUrl } from "@/lib/safeUrl";
 import "./PreviewBlocks.css";
 
@@ -42,7 +42,7 @@ const groupBlocks = (blocks) => {
     return groups;
 };
 
-function PreviewBlocks({ blocks, isLive = false, onNotify }) {
+function PreviewBlocks({ blocks, isLive = false }) {
     if (blocks.length === 0) {
         return isLive ? null : <p className="preview-empty">No blocks yet. Add one from the sidebar.</p>;
     }
@@ -52,7 +52,7 @@ function PreviewBlocks({ blocks, isLive = false, onNotify }) {
 
         switch (group.type) {
             case "project":
-                return <PreviewWork key={group.key} items={group.items} isLive={isLive} onNotify={onNotify} />;
+                return <PreviewWork key={group.key} items={group.items} isLive={isLive} />;
             case "youtube":
                 return (
                     <PreviewVideo
@@ -61,7 +61,6 @@ function PreviewBlocks({ blocks, isLive = false, onNotify }) {
                         details={first.meta}
                         url={first.url}
                         isLive={isLive}
-                        onNotify={onNotify}
                     />
                 );
             case "links":
@@ -75,7 +74,6 @@ function PreviewBlocks({ blocks, isLive = false, onNotify }) {
                             href: item.url,
                         }))}
                         isLive={isLive}
-                        onNotify={onNotify}
                     />
                 );
             case "link":
@@ -91,11 +89,17 @@ function PreviewBlocks({ blocks, isLive = false, onNotify }) {
                             },
                         ]}
                         isLive={isLive}
-                        onNotify={onNotify}
                     />
                 );
             case "image":
-                return <PreviewImage key={group.key} title={first.title} caption={first.content} imagePath={first.imagePath} />;
+                return (
+                    <PreviewImage
+                        key={group.key}
+                        title={first.title}
+                        caption={first.content}
+                        imagePath={first.imagePath}
+                    />
+                );
             default:
                 return <PreviewText key={group.key} title={first.title} content={first.content} />;
         }
@@ -114,7 +118,6 @@ PreviewBlocks.propTypes = {
         })
     ).isRequired,
     isLive: PropTypes.bool,
-    onNotify: PropTypes.func,
 };
 
 export default PreviewBlocks;

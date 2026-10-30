@@ -4,7 +4,7 @@ import PreviewFrame from "./PreviewFrame";
 import { THEMES } from "@/data/siteData";
 import "./PreviewPanel.css";
 
-function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, status, location, avatarPath, username, blocks, onNotify }) {
+function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, status, location, avatarPath, contact, username, blocks }) {
     const theme = THEMES[themeKey];
 
     return (
@@ -22,9 +22,9 @@ function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, stat
                         status={status}
                         location={location}
                         avatarPath={avatarPath}
+                        contact={contact}
                         username={username}
                         blocks={blocks}
-                        onNotify={onNotify}
                     />
                 </div>
             </div>
@@ -42,9 +42,9 @@ PreviewPanel.propTypes = {
     status: PropTypes.string,
     location: PropTypes.string,
     avatarPath: PropTypes.string,
+    contact: PropTypes.string,
     username: PropTypes.string.isRequired,
     blocks: PropTypes.array.isRequired,
-    onNotify: PropTypes.func.isRequired,
 };
 
 export default PreviewPanel;

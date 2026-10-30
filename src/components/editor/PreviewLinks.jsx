@@ -3,14 +3,13 @@ import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
 import "./PreviewLinks.css";
 
-function PreviewLinks({ title, items, isLive = false, onNotify }) {
+function PreviewLinks({ title, items, isLive = false }) {
     const buttons = items.map((item, index) => (
         <li key={`${item.label}-${index}`}>
             <ActionTarget
                 className="link-item"
                 href={isLive ? item.href : ""}
                 isLive={isLive}
-                onClick={() => onNotify && onNotify(`${item.label} clicked (mock)`)}
             >
                 <span className="link-item__text">
                     <span className="link-item__label">{item.label}</span>
@@ -39,7 +38,6 @@ PreviewLinks.propTypes = {
         })
     ).isRequired,
     isLive: PropTypes.bool,
-    onNotify: PropTypes.func,
 };
 
 export default PreviewLinks;

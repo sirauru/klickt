@@ -8,7 +8,7 @@ import { toSafeUrl } from "@/lib/safeUrl";
 import { getYouTubeId } from "@/lib/youtube";
 import "./PreviewVideo.css";
 
-function PreviewVideo({ title, details, url, isLive = false, onNotify }) {
+function PreviewVideo({ title, details, url, isLive = false }) {
     const [playingId, setPlayingId] = useState("");
     const videoId = getYouTubeId(url);
     const isPlaying = Boolean(videoId) && playingId === videoId;
@@ -73,7 +73,6 @@ function PreviewVideo({ title, details, url, isLive = false, onNotify }) {
                 className="video-card"
                 href={isLive ? toSafeUrl(url) : ""}
                 isLive={isLive}
-                onClick={() => onNotify && onNotify("Add a YouTube link to play the video")}
             >
                 {cardContent}
             </ActionTarget>
@@ -93,7 +92,6 @@ PreviewVideo.propTypes = {
     details: PropTypes.string,
     url: PropTypes.string,
     isLive: PropTypes.bool,
-    onNotify: PropTypes.func,
 };
 
 export default PreviewVideo;

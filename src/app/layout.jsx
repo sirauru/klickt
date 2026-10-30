@@ -1,5 +1,6 @@
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { getSiteUrl } from "@/lib/getSiteUrl";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -15,8 +16,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata = {
+    metadataBase: new URL(getSiteUrl()),
     title: "Klickt",
     description: "Klickt is a link page builder for portfolios.",
+    openGraph: { siteName: "Klickt", type: "website" },
 };
 
 function RootLayout({ children }) {

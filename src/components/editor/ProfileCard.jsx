@@ -14,6 +14,8 @@ function ProfileCard({
     onStatusChange,
     onLocationChange,
     onAvatarChange,
+    contact,
+    onContactChange,
 }) {
     const [avatarError, setAvatarError] = useState("");
 
@@ -71,6 +73,22 @@ function ProfileCard({
                     </div>
                 </div>
 
+                <div className="profile-card__field">
+                    <label className="profile-card__label" htmlFor="contact">
+                        Get in touch link
+                    </label>
+                    <input
+                        id="contact"
+                        type="text"
+                        maxLength={200}
+                        placeholder="Email or booking link"
+                        className="profile-card__input profile-card__input--small"
+                        value={contact}
+                        onChange={(event) => onContactChange(event.target.value)}
+                    />
+                    <p className="profile-card__hint">Shows a "Get in touch" button. Leave empty to hide it.</p>
+                </div>
+
                 <div className="profile-card__split">
                     <div className="profile-card__field">
                         <label className="profile-card__label" htmlFor="status">
@@ -118,6 +136,8 @@ ProfileCard.propTypes = {
     onStatusChange: PropTypes.func.isRequired,
     onLocationChange: PropTypes.func.isRequired,
     onAvatarChange: PropTypes.func.isRequired,
+    contact: PropTypes.string.isRequired,
+    onContactChange: PropTypes.func.isRequired,
 };
 
 export default ProfileCard;

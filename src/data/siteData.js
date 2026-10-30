@@ -1,7 +1,11 @@
 export const SITE_NAME = "Klickt";
 export const SITE_DOMAIN = "klickt.com";
 
-export const NAV_ITEMS = ["dashboard", "analytics", "settings"];
+export const NAV_ITEMS = [
+    { key: "dashboard", enabled: true },
+    { key: "analytics", enabled: false },
+    { key: "settings", enabled: false },
+];
 
 export const DEVICES = ["desktop", "mobile"];
 
@@ -53,6 +57,15 @@ export const BLOCK_ICONS = {
     link: "link",
     image: "image",
     text: "type",
+};
+
+export const BLOCK_LABELS = {
+    link: "Link",
+    links: "Links",
+    project: "Project",
+    text: "Text",
+    youtube: "YouTube",
+    image: "Image",
 };
 
 export const BLOCK_DEFAULTS = {
@@ -118,6 +131,6 @@ export const SAMPLE_BLOCKS = [
 
 export const BLOCK_LIMITS = { title: 200, content: 2000, meta: 50, url: 500 };
 
-export const PROFILE_LIMITS = { name: 80, bio: 120, status: 40, location: 60 };
+export const PROFILE_LIMITS = { name: 80, bio: 120, status: 40, location: 60, contact: 200 };
 
 export const MAX_BLOCKS = 30;

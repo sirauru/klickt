@@ -26,12 +26,14 @@ function Sidebar({
     bio,
     status,
     location,
-    onNameChange,
+    contact,
     avatarPath,
+    onNameChange,
     onAvatarChange,
     onBioChange,
     onStatusChange,
     onLocationChange,
+    onContactChange,
     themeKey,
     onThemeChange,
     blocks,
@@ -46,7 +48,6 @@ function Sidebar({
     onUsernameChange,
     saveStatus,
     isPublished,
-    onChangelog,
 }) {
     return (
         <aside className="sidebar">
@@ -56,12 +57,14 @@ function Sidebar({
                     bio={bio}
                     status={status}
                     location={location}
-                    onNameChange={onNameChange}
+                    contact={contact}
                     avatarPath={avatarPath}
+                    onNameChange={onNameChange}
                     onAvatarChange={onAvatarChange}
                     onBioChange={onBioChange}
                     onStatusChange={onStatusChange}
                     onLocationChange={onLocationChange}
+                    onContactChange={onContactChange}
                 />
                 <ThemePicker activeKey={themeKey} onChange={onThemeChange} />
                 <BlockManager
@@ -80,9 +83,6 @@ function Sidebar({
                 <p className="sidebar__footer-text">
                     {getStatusText(saveStatus, isPublished)} · {blocks.length} blocks
                 </p>
-                <button type="button" className="sidebar__changelog" onClick={onChangelog}>
-                    View changelog
-                </button>
             </footer>
         </aside>
     );
@@ -93,12 +93,14 @@ Sidebar.propTypes = {
     bio: PropTypes.string.isRequired,
     status: PropTypes.string.isRequired,
     location: PropTypes.string.isRequired,
-    onNameChange: PropTypes.func.isRequired,
+    contact: PropTypes.string.isRequired,
     avatarPath: PropTypes.string.isRequired,
+    onNameChange: PropTypes.func.isRequired,
     onAvatarChange: PropTypes.func.isRequired,
     onBioChange: PropTypes.func.isRequired,
     onStatusChange: PropTypes.func.isRequired,
     onLocationChange: PropTypes.func.isRequired,
+    onContactChange: PropTypes.func.isRequired,
     themeKey: PropTypes.string.isRequired,
     onThemeChange: PropTypes.func.isRequired,
     blocks: PropTypes.arrayOf(
@@ -120,7 +122,6 @@ Sidebar.propTypes = {
     onUsernameChange: PropTypes.func.isRequired,
     saveStatus: PropTypes.string.isRequired,
     isPublished: PropTypes.bool.isRequired,
-    onChangelog: PropTypes.func.isRequired,
 };
 
 export default Sidebar;

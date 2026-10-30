@@ -66,7 +66,7 @@ const toRow = (block, userId, position) => ({
 export async function loadPage(supabase, userId) {
     const { data: profile, error } = await supabase
         .from("profiles")
-        .select("username, display_name, bio, status, location, avatar_path, theme, is_published")
+        .select("username, display_name, bio, status, location, contact, avatar_path, theme, is_published")
         .eq("id", userId)
         .maybeSingle();
 
@@ -93,6 +93,7 @@ export async function loadPage(supabase, userId) {
         bio: profile.bio,
         status: profile.status,
         location: profile.location,
+        contact: profile.contact,
         avatarPath: profile.avatar_path,
         username: profile.username,
         themeKey: profile.theme,
@@ -112,7 +113,7 @@ export async function loadPage(supabase, userId) {
 export async function loadPublicPage(supabase, username) {
     const { data: profile, error } = await supabase
         .from("profiles")
-        .select("id, display_name, bio, status, location, avatar_path, theme")
+        .select("id, display_name, bio, status, location, contact, avatar_path, theme")
         .eq("username", username)
         .eq("is_published", true)
         .maybeSingle();
@@ -140,6 +141,7 @@ export async function loadPublicPage(supabase, username) {
         bio: profile.bio,
         status: profile.status,
         location: profile.location,
+        contact: profile.contact,
         avatarPath: profile.avatar_path,
         themeKey: profile.theme,
         blocks: toBlocks(rows),
@@ -209,6 +211,7 @@ export async function createDefaultPage(supabase, user) {
         status,
         location: "",
         avatarPath: "",
+        contact: "",
         username,
         themeKey: "minimal",
         isPublished: false,
@@ -236,6 +239,7 @@ export async function savePage(supabase, userId, page, fallbackUsername) {
         status: page.status,
         location: page.location,
         avatar_path: page.avatarPath || "",
+        contact: page.contact || "",
         theme: page.themeKey,
         is_published: page.isPublished,
     };

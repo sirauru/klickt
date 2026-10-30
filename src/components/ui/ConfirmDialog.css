@@ -1,0 +1,78 @@
+.confirm {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background-color: #fff;
+    color: var(--ink);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.confirm::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+body:has(dialog.confirm[open]) {
+    overflow: hidden;
+}
+
+.confirm__box {
+    padding: 24px;
+}
+
+.confirm__title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.confirm__message {
+    margin-top: 8px;
+    color: #6b6b6e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.confirm__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.confirm__button {
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s;
+}
+
+.confirm__button:hover {
+    background-color: #f6f5f2;
+}
+
+.confirm__button--primary,
+.confirm__button--primary:hover {
+    border-color: #000;
+    background-color: #000;
+    color: #fff;
+}
+
+.confirm__button--primary:hover {
+    background-color: #222;
+}
+
+.confirm__button--danger,
+.confirm__button--danger:hover {
+    border-color: #e5484d;
+    background-color: #e5484d;
+}
+
+.confirm__button--danger:hover {
+    background-color: #d13a3f;
+}

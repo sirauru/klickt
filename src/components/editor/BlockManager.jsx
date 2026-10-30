@@ -200,7 +200,7 @@ function BlockManager({ blocks, selectedBlockId, onAdd, onRemove, onToggleSelect
             </div>
 
             <ul className="quick-add">{quickAddButtons}</ul>
-            <ul className="block-list">{blockItems}</ul>
+            <ul className={`block-list ${draggedId ? "block-list--dragging" : ""}`}>{blockItems}</ul>
         </section>
     );
 }

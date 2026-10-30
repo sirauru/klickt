@@ -2,6 +2,7 @@ import AuthForm from "@/components/auth/AuthForm";
 
 export const metadata = {
     title: "Log in · Klickt",
+    robots: { index: false },
 };
 
 function LoginPage() {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import PropTypes from "prop-types";
 import PreviewHero from "@/components/editor/PreviewHero";
 import PreviewBlocks from "@/components/editor/PreviewBlocks";
-import DocumentTitle from "./DocumentTitle";
+import PreviewContact from "@/components/editor/PreviewContact";
 import { SITE_NAME, THEMES } from "@/data/siteData";
 import "./PublicPage.css";
 
@@ -19,7 +19,6 @@ function PublicPage({ page, username }) {
 
     return (
         <div className="public" data-theme={page.themeKey} style={style}>
-            <DocumentTitle title={`${page.displayName || username} · ${SITE_NAME}`} />
 
             <main className="public__main">
                 <PreviewHero
@@ -31,6 +30,8 @@ function PublicPage({ page, username }) {
                 />
 
                 <div className="public__body">
+                    <PreviewContact contact={page.contact} isLive />
+
                     <PreviewBlocks blocks={page.blocks} isLive />
 
                     <footer className="public__footer">
@@ -49,6 +50,7 @@ PublicPage.propTypes = {
         status: PropTypes.string.isRequired,
         location: PropTypes.string.isRequired,
         avatarPath: PropTypes.string,
+        contact: PropTypes.string,
         themeKey: PropTypes.string.isRequired,
         blocks: PropTypes.array.isRequired,
     }).isRequired,

@@ -8,7 +8,7 @@ import { splitList } from "@/lib/splitList";
 import { toSafeUrl } from "@/lib/safeUrl";
 import "./PreviewWork.css";
 
-function PreviewWork({ items, isLive = false, onNotify }) {
+function PreviewWork({ items, isLive = false }) {
     const cards = items.map(({ block, colorIndex }) => {
         const title = block.title || "Untitled";
         const color = PROJECT_COLORS[colorIndex % PROJECT_COLORS.length];
@@ -27,7 +27,6 @@ function PreviewWork({ items, isLive = false, onNotify }) {
                     className="work-card"
                     href={href}
                     isLive={isLive}
-                    onClick={() => onNotify && onNotify(`${title} opened (mock)`)}
                 >
                     <span className="work-card__thumb" style={imageUrl ? undefined : { background: color }}>
                         {imageUrl ? (
@@ -83,7 +82,6 @@ PreviewWork.propTypes = {
         })
     ).isRequired,
     isLive: PropTypes.bool,
-    onNotify: PropTypes.func,
 };
 
 export default PreviewWork;
