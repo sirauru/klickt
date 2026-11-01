@@ -4,22 +4,15 @@ import PreviewHero from "@/components/editor/PreviewHero";
 import PreviewBlocks from "@/components/editor/PreviewBlocks";
 import PreviewContact from "@/components/editor/PreviewContact";
 import { SITE_NAME, THEMES } from "@/data/siteData";
+import { getThemeStyle } from "@/lib/themeStyle";
+import "@/components/editor/ThemeScope.css";
 import "./PublicPage.css";
 
-function PublicPage({ page, username }) {
+function PublicPage({ page }) {
     const theme = THEMES[page.themeKey] || THEMES.minimal;
 
-    const style = {
-        backgroundColor: theme.bg,
-        color: theme.text,
-        "--frame-bg": theme.bg,
-        "--frame-accent": theme.accent,
-        "--frame-badge-text": theme.badgeText,
-    };
-
     return (
-        <div className="public" data-theme={page.themeKey} style={style}>
-
+        <div className="public theme-scope" data-theme={page.themeKey} style={getThemeStyle(theme)}>
             <main className="public__main">
                 <PreviewHero
                     displayName={page.displayName}
@@ -47,14 +40,13 @@ PublicPage.propTypes = {
     page: PropTypes.shape({
         displayName: PropTypes.string.isRequired,
         bio: PropTypes.string.isRequired,
-        status: PropTypes.string.isRequired,
-        location: PropTypes.string.isRequired,
+        status: PropTypes.string,
+        location: PropTypes.string,
         avatarPath: PropTypes.string,
         contact: PropTypes.string,
         themeKey: PropTypes.string.isRequired,
         blocks: PropTypes.array.isRequired,
     }).isRequired,
-    username: PropTypes.string.isRequired,
 };
 
 export default PublicPage;

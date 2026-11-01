@@ -5,16 +5,25 @@ import "./ConfirmDialog.css";
 /*
  * DOCU: Modal that asks the user to confirm an action
  * Mount it to open it and unmount it to close it. Esc and a click outside cancel.
- * Focus starts on Cancel, so pressing Enter by accident never confirms.
+ * Focus starts on the cancel button, so pressing Enter by accident never confirms.
  * @param {string} title - Question shown as the heading
  * @param {string} message - Details shown under the heading
  * @param {string} confirmLabel - Text of the confirm button
+ * @param {string} cancelLabel - Text of the cancel button
  * @param {boolean} isDanger - True to color the confirm button red
  * @param {Function} onConfirm - Called when the user confirms
  * @param {Function} onCancel - Called when the user cancels
  *
  */
-function ConfirmDialog({ title, message, confirmLabel, isDanger = false, onConfirm, onCancel }) {
+function ConfirmDialog({
+    title,
+    message,
+    confirmLabel,
+    cancelLabel = "Cancel",
+    isDanger = false,
+    onConfirm,
+    onCancel,
+}) {
     const dialogRef = useRef(null);
 
     useEffect(() => {
@@ -61,7 +70,7 @@ function ConfirmDialog({ title, message, confirmLabel, isDanger = false, onConfi
 
                 <div className="confirm__actions">
                     <button type="button" className="confirm__button" onClick={onCancel}>
-                        Cancel
+                        {cancelLabel}
                     </button>
                     <button
                         type="button"
@@ -80,6 +89,7 @@ ConfirmDialog.propTypes = {
     title: PropTypes.string.isRequired,
     message: PropTypes.string.isRequired,
     confirmLabel: PropTypes.string.isRequired,
+    cancelLabel: PropTypes.string,
     isDanger: PropTypes.bool,
     onConfirm: PropTypes.func.isRequired,
     onCancel: PropTypes.func.isRequired,

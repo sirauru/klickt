@@ -1,9 +1,8 @@
-import { SAMPLE_BLOCKS } from "@/data/siteData";
 import { toSafeUrl } from "@/lib/safeUrl";
 
 const MAX_USERNAME_ATTEMPTS = 5;
 const UNIQUE_VIOLATION = "23505";
-const BLOCK_COLUMNS = "id, type, title, content, meta, url, image_path";
+const BLOCK_COLUMNS = "id, type, title, content, meta, url, image_path, is_sample";
 
 /*
  * DOCU: Build a starting username from an email address
@@ -25,7 +24,7 @@ const makeUsername = (email) => {
  *
  */
 const toBlocks = (rows) =>
-    rows.map(({ id, type, title, content, meta, url, image_path }) => ({
+    rows.map(({ id, type, title, content, meta, url, image_path, is_sample }) => ({
         id,
         type,
         title,
@@ -33,6 +32,7 @@ const toBlocks = (rows) =>
         meta,
         url,
         imagePath: image_path,
+        isSample: is_sample,
     }));
 
 /*
@@ -52,6 +52,7 @@ const toRow = (block, userId, position) => ({
     meta: block.meta || "",
     url: toSafeUrl(block.url),
     image_path: block.imagePath || "",
+    is_sample: Boolean(block.isSample),
     position,
 });
 
@@ -130,6 +131,7 @@ export async function loadPublicPage(supabase, username) {
         .from("blocks")
         .select(BLOCK_COLUMNS)
         .eq("user_id", profile.id)
+        .eq("is_sample", false)
         .order("position", { ascending: true });
 
     if (blocksError) {
@@ -149,7 +151,8 @@ export async function loadPublicPage(supabase, username) {
 }
 
 /*
- * DOCU: Create the first profile and sample blocks for a new user
+ * DOCU: Create the first, empty profile for a new user
+ * The page starts with no blocks and no status so the user decides what to show.
  * Retries with a new username when the generated one is taken.
  * @param {SupabaseClient} supabase - Browser client
  * @param {Object} user - Auth user object
@@ -160,7 +163,6 @@ export async function loadPublicPage(supabase, username) {
 export async function createDefaultPage(supabase, user) {
     const meta = user.user_metadata || {};
     const displayName = (meta.full_name || meta.name || user.email.split("@")[0]).slice(0, 80);
-    const status = "Open to work";
 
     let username = "";
     let lastError = null;
@@ -173,7 +175,7 @@ export async function createDefaultPage(supabase, user) {
             username,
             display_name: displayName,
             bio: "",
-            status,
+            status: "",
             location: "",
             theme: "minimal",
             is_published: false,
@@ -195,27 +197,17 @@ export async function createDefaultPage(supabase, user) {
         throw lastError;
     }
 
-    const blocks = SAMPLE_BLOCKS.map((block) => ({ id: crypto.randomUUID(), imagePath: "", ...block }));
-
-    const { error: blocksError } = await supabase.from("blocks").insert(
-        blocks.map((block, index) => toRow(block, user.id, index))
-    );
-
-    if (blocksError) {
-        throw blocksError;
-    }
-
     return {
         displayName,
         bio: "",
-        status,
+        status: "",
         location: "",
-        avatarPath: "",
         contact: "",
+        avatarPath: "",
         username,
         themeKey: "minimal",
         isPublished: false,
-        blocks,
+        blocks: [],
     };
 }
 

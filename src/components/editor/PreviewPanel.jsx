@@ -4,8 +4,20 @@ import PreviewFrame from "./PreviewFrame";
 import { THEMES } from "@/data/siteData";
 import "./PreviewPanel.css";
 
-function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, status, location, avatarPath, contact, username, blocks }) {
-    const theme = THEMES[themeKey];
+function PreviewPanel({
+    device,
+    onDeviceChange,
+    themeKey,
+    displayName,
+    bio,
+    status,
+    location,
+    avatarPath,
+    contact,
+    username,
+    blocks,
+}) {
+    const theme = THEMES[themeKey] || THEMES.minimal;
 
     return (
         <main className="preview-panel">
@@ -23,12 +35,10 @@ function PreviewPanel({ device, onDeviceChange, themeKey, displayName, bio, stat
                         location={location}
                         avatarPath={avatarPath}
                         contact={contact}
-                        username={username}
                         blocks={blocks}
                     />
                 </div>
             </div>
-
         </main>
     );
 }

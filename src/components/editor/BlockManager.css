@@ -227,3 +227,41 @@
     cursor: grabbing !important;
     user-select: none;
 }
+
+.block-list__empty {
+    padding: 16px;
+    border: 1px dashed #c8c6c1;
+    border-radius: 12px;
+    color: #8a8a8e;
+    font-size: 12px;
+    text-align: center;
+}
+
+.quick-add {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.block-item__sample {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 1px solid #ecd98a;
+    border-radius: 9999px;
+    background-color: #fff7cc;
+    color: #6b5300;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.block-manager__note {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid #f0e4a8;
+    border-radius: 10px;
+    background-color: #fffbe6;
+    color: #6b5300;
+    font-size: 11px;
+    line-height: 1.5;
+}

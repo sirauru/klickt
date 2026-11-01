@@ -1,0 +1,1 @@
+alter table public.blocks add column is_sample boolean not null default false;

@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import ProfileCard from "./ProfileCard";
+import TemplatePicker from "./TemplatePicker";
 import ThemePicker from "./ThemePicker";
 import BlockManager from "./BlockManager";
 import UsernameField from "./UsernameField";
@@ -36,6 +37,7 @@ function Sidebar({
     onContactChange,
     themeKey,
     onThemeChange,
+    onSelectTemplate,
     blocks,
     selectedBlockId,
     onAddBlock,
@@ -66,6 +68,7 @@ function Sidebar({
                     onLocationChange={onLocationChange}
                     onContactChange={onContactChange}
                 />
+                <TemplatePicker onSelect={onSelectTemplate} />
                 <ThemePicker activeKey={themeKey} onChange={onThemeChange} />
                 <BlockManager
                     blocks={blocks}
@@ -103,6 +106,7 @@ Sidebar.propTypes = {
     onContactChange: PropTypes.func.isRequired,
     themeKey: PropTypes.string.isRequired,
     onThemeChange: PropTypes.func.isRequired,
+    onSelectTemplate: PropTypes.func.isRequired,
     blocks: PropTypes.arrayOf(
         PropTypes.shape({
             id: PropTypes.string.isRequired,

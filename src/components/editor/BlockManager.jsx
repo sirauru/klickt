@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import BlockEditor from "./BlockEditor";
 import Icon from "@/components/ui/Icon";
 import { BLOCK_ICONS, QUICK_ADD } from "@/data/siteData";
+import { getBlockSummary } from "@/lib/blockSummary";
 import { getBlockTitle } from "@/lib/linkLabel";
 import "./BlockManager.css";
 
@@ -163,8 +164,11 @@ function BlockManager({ blocks, selectedBlockId, onAdd, onRemove, onToggleSelect
                     </span>
 
                     <div className="block-item__body">
-                        <p className="block-item__title">{title}</p>
-                        <p className="block-item__content">{block.content || block.url || block.meta}</p>
+                        <p className="block-item__title">
+                            {title}
+                            {block.isSample && <span className="block-item__sample">Sample</span>}
+                        </p>
+                        <p className="block-item__content">{getBlockSummary(block)}</p>
                     </div>
 
                     <div className="block-item__actions">
@@ -200,7 +204,19 @@ function BlockManager({ blocks, selectedBlockId, onAdd, onRemove, onToggleSelect
             </div>
 
             <ul className="quick-add">{quickAddButtons}</ul>
-            <ul className={`block-list ${draggedId ? "block-list--dragging" : ""}`}>{blockItems}</ul>
+
+            {blocks.some((block) => block.isSample) && (
+                <p className="block-manager__note">
+                    {blocks.filter((block) => block.isSample).length} sample{" "}
+                    {blocks.filter((block) => block.isSample).length === 1 ? "block" : "blocks"}. They stay hidden on
+                    your live page until you edit them.
+                </p>
+            )}
+            {blocks.length === 0 ? (
+                <p className="block-list__empty">No blocks yet. Tap a button above to add your first one.</p>
+            ) : (
+                <ul className={`block-list ${draggedId ? "block-list--dragging" : ""}`}>{blockItems}</ul>
+            )}
         </section>
     );
 }

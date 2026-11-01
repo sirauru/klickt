@@ -1,15 +1,19 @@
 .theme-picker {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
 }
 
 .theme-option {
-    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 4px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background-color: #fff;
-    text-align: left;
     transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 
@@ -24,20 +28,13 @@
     box-shadow: 0 0 0 1px #000;
 }
 
-.theme-option__top {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
 .theme-option__swatch {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 28px;
     height: 28px;
-    border: 1px solid;
+    border: 1px solid rgba(0, 0, 0, 0.14);
     border-radius: 9999px;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
@@ -45,33 +42,11 @@
 .theme-option__dot {
     width: 10px;
     height: 10px;
-}
-
-.theme-option__dot--minimal {
     border-radius: 9999px;
-    background-color: rgba(0, 0, 0, 0.1);
-}
-
-.theme-option__dot--dark {
-    border-radius: 9999px;
-    background-color: #fff;
-}
-
-.theme-option__dot--bold {
-    border-radius: 3px;
-    background-color: #ff4d2e;
 }
 
 .theme-option__label {
-    display: block;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1;
-}
-
-.theme-option__note {
-    display: block;
-    margin-top: 4px;
-    color: #8a8a8e;
-    font-size: 10px;
 }

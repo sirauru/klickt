@@ -11,6 +11,8 @@ import { BLOCK_DEFAULTS, BLOCK_LABELS, BLOCK_LIMITS, MAX_BLOCKS, PROFILE_LIMITS,
 import { createClient } from "@/lib/supabase/client";
 import { createDefaultPage, loadPage, savePage } from "@/lib/pageApi";
 import { copyText } from "@/lib/clipboard";
+import { TEMPLATES } from "@/data/templates";
+import { buildTemplateBlocks, hasRealContent, isBlockEmpty } from "@/lib/blockState";
 import { getBlockTitle } from "@/lib/linkLabel";
 import { removeImage } from "@/lib/imageApi";
 import { USERNAME_MAX_LENGTH, validateUsername } from "@/lib/validators";
@@ -46,7 +48,8 @@ const buildSnapshot = ({
         username,
         themeKey,
         isPublished,
-        blocks: blocks.map(({ id, type, title, content, meta, url, imagePath }) => ({
+        blocks: blocks.map(({ id, type, title, content, meta, url, imagePath, isSample }) => ({
+            isSample,
             imagePath,
             id,
             type,
@@ -59,9 +62,9 @@ const buildSnapshot = ({
 
 /*
  * DOCU: Build the texts of the confirmation dialog
- * @param {Object} action - Pending action shaped as { kind, id }
+ * @param {Object} action - Pending action shaped as { kind, id, templateId }
  * @param {Array} blocks - Current blocks
- * @returns {{title: string, message: string, confirmLabel: string}} - Dialog texts
+ * @returns {{title: string, message: string, confirmLabel: string, cancelLabel?: string}} - Dialog texts
  *
  */
 const getConfirmContent = (action, blocks) => {
@@ -70,6 +73,36 @@ const getConfirmContent = (action, blocks) => {
             title: "Unpublish your page?",
             message: "Visitors will see \"Page not found\" until you publish again. Your content stays saved.",
             confirmLabel: "Unpublish",
+        };
+    }
+
+    if (action.kind === "apply-template") {
+        const template = TEMPLATES.find((item) => item.id === action.templateId);
+        const count = blocks.filter((block) => !block.isSample && !isBlockEmpty(block)).length;
+        const imageNote = blocks.some((block) => block.imagePath) ? " Uploaded images in them are deleted too." : "";
+        const result =
+            template.blocks.length === 0
+                ? "removes all your blocks"
+                : "replaces your blocks with the template's sample blocks";
+
+        return {
+            title: `Use the ${template.name} template?`,
+            message: `This ${result} and changes the theme. You have ${count} filled-in ${count === 1 ? "block" : "blocks"}.${imageNote} This cannot be undone.`,
+            confirmLabel: "Use template",
+        };
+    }
+
+    if (action.kind === "publish-sample") {
+        const samples = blocks.filter((block) => block.isSample);
+        const names = samples.slice(0, 4).map((block) => getBlockTitle(block));
+        const more = samples.length - names.length;
+        const list = `${names.join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
+
+        return {
+            title: "Publish with sample blocks?",
+            message: `${list} still ${samples.length === 1 ? "has" : "have"} sample content. Sample blocks stay hidden on your live page until you edit them.`,
+            confirmLabel: "Publish",
+            cancelLabel: "Keep editing",
         };
     }
 
@@ -325,7 +358,7 @@ function EditorPage() {
         const defaults = BLOCK_DEFAULTS[type] || BLOCK_DEFAULTS.text;
         const id = crypto.randomUUID();
 
-        setBlocks((current) => [...current, { id, type, imagePath: "", ...defaults }]);
+        setBlocks((current) => [...current, { id, type, imagePath: "", isSample: false, ...defaults }]);
         setSelectedBlockId(id);
         setToast(`${BLOCK_LABELS[type] || "Block"} block added`);
     };
@@ -382,7 +415,7 @@ function EditorPage() {
         const nextValue = limit ? value.slice(0, limit) : value;
 
         setBlocks((current) =>
-            current.map((block) => (block.id === id ? { ...block, [field]: nextValue } : block))
+            current.map((block) => (block.id === id ? { ...block, [field]: nextValue, isSample: false } : block))
         );
     };
 
@@ -454,6 +487,61 @@ function EditorPage() {
         }
     };
 
+    /*
+     * DOCU: Replace the blocks and the theme with the ones of a template
+     * Images of the removed blocks are deleted from storage. New blocks start as samples.
+     * @param {string} templateId - Id from TEMPLATES
+     *
+     */
+    const applyTemplate = (templateId) => {
+        const template = TEMPLATES.find((item) => item.id === templateId);
+
+        if (!template) {
+            return;
+        }
+
+        blocks.forEach((block) => {
+            if (block.imagePath) {
+                removeImage(createClient(), block.imagePath);
+            }
+        });
+
+        setBlocks(buildTemplateBlocks(template));
+        setThemeKey(template.themeKey);
+        setSelectedBlockId(null);
+        setToast(`${template.name} template applied`);
+    };
+
+    /*
+     * DOCU: Pick a template. Asks first when the user has put their own content in the blocks.
+     * @param {string} templateId - Id from TEMPLATES
+     *
+     */
+    const handleSelectTemplate = (templateId) => {
+        if (hasRealContent(blocks)) {
+            setConfirmAction({ kind: "apply-template", templateId });
+            return;
+        }
+
+        applyTemplate(templateId);
+    };
+
+    /*
+     * DOCU: Start publishing. Asks first when some blocks are still samples.
+     * A bad username goes straight to the publish handler so it can show its own message.
+     *
+     */
+    const handleRequestPublish = () => {
+        const hasSamples = blocks.some((block) => block.isSample);
+
+        if (hasSamples && !validateUsername(username) && !usernameError) {
+            setConfirmAction({ kind: "publish-sample" });
+            return;
+        }
+
+        handlePublish();
+    };
+
     const handleRequestRemoveBlock = (id) => {
         setConfirmAction({ kind: "delete-block", id });
     };
@@ -479,6 +567,10 @@ function EditorPage() {
             handleRemoveBlock(action.id);
         } else if (action.kind === "unpublish") {
             handleUnpublish();
+        } else if (action.kind === "apply-template") {
+            applyTemplate(action.templateId);
+        } else if (action.kind === "publish-sample") {
+            handlePublish();
         }
     };
 
@@ -510,7 +602,7 @@ function EditorPage() {
                 isPublished={isPublished}
                 publishState={publishState}
                 pageHref={pageHref}
-                onPublish={handlePublish}
+                onPublish={handleRequestPublish}
                 onCopyLink={handleCopyLink}
                 onUnpublish={handleRequestUnpublish}
             />
@@ -531,6 +623,7 @@ function EditorPage() {
                     onContactChange={handleContactChange}
                     themeKey={themeKey}
                     onThemeChange={handleThemeChange}
+                    onSelectTemplate={handleSelectTemplate}
                     blocks={blocks}
                     selectedBlockId={selectedBlockId}
                     onAddBlock={handleAddBlock}
@@ -565,7 +658,7 @@ function EditorPage() {
             {confirmAction && (
                 <ConfirmDialog
                     {...getConfirmContent(confirmAction, blocks)}
-                    isDanger={confirmAction.kind === "delete-block"}
+                    isDanger={["delete-block", "apply-template"].includes(confirmAction.kind)}
                     onConfirm={handleConfirm}
                     onCancel={handleCancelConfirm}
                 />

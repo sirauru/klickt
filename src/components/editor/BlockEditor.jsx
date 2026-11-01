@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import IconPicker from "./IconPicker";
 import ImageField from "./ImageField";
 import LinksEditor from "./LinksEditor";
+import ListEditor from "./ListEditor";
+import Icon from "@/components/ui/Icon";
+import LinkIcon from "@/components/ui/LinkIcon";
 import { BLOCK_FIELDS } from "@/data/siteData";
+import { findIconByUrl, getIconDef, resolveIcon } from "@/lib/linkIcons";
 import { guessLabel } from "@/lib/linkLabel";
 import { getYouTubeId } from "@/lib/youtube";
 import "./BlockEditor.css";
 
 const LOOKUP_HINTS = {
     loading: "Reading the video title...",
-    done: "Title and channel filled in from YouTube.",
+    done: "Title and channel filled in from YouTube. You can edit them.",
     failed: "Could not read this video. Type the title yourself.",
 };
 
@@ -18,6 +23,7 @@ function BlockEditor({ block, onUpdate }) {
     const videoId = block.type === "youtube" ? getYouTubeId(block.url) : "";
 
     const [lookupStatus, setLookupStatus] = useState("idle");
+    const [isIconOpen, setIsIconOpen] = useState(false);
     const handledIdRef = useRef(videoId);
     const onUpdateRef = useRef(onUpdate);
 
@@ -104,13 +110,53 @@ function BlockEditor({ block, onUpdate }) {
                 : LOOKUP_HINTS[lookupStatus];
     }
 
+    let showDetails = true;
+
+    if (block.type === "link") {
+        showDetails = (block.url || "").trim() !== "";
+    } else if (block.type === "youtube") {
+        showDetails =
+            Boolean(videoId) || lookupStatus === "failed" || Boolean(block.title) || Boolean(block.meta);
+    }
+
     const urlField = fields.url
         ? renderField("url", fields.url, { placeholder: "https://", hint: urlHint })
         : null;
 
     const titleField = renderField("title", fields.title || "Title", {
-        placeholder: block.type === "link" ? guessLabel(block.url) : undefined,
+        placeholder: fields.titlePlaceholder || (block.type === "link" ? guessLabel(block.url) : undefined),
     });
+
+    const detectedIcon = findIconByUrl(block.url);
+    const autoLabel = detectedIcon ? `Automatic (${detectedIcon.label})` : "Automatic";
+    const chosenIcon = getIconDef(block.meta);
+
+    const iconField = fields.icon ? (
+        <div>
+            <span className="block-editor__label">Icon</span>
+            <button
+                type="button"
+                className="block-editor__icon-button"
+                aria-expanded={isIconOpen}
+                onClick={() => setIsIconOpen((current) => !current)}
+            >
+                <LinkIcon icon={resolveIcon(block.meta, block.url)} size={16} />
+                <span className="block-editor__icon-name">{chosenIcon ? chosenIcon.label : autoLabel}</span>
+                <Icon name="chevron-down" size={14} />
+            </button>
+
+            {isIconOpen && (
+                <IconPicker
+                    value={chosenIcon ? chosenIcon.key : ""}
+                    autoLabel={autoLabel}
+                    onSelect={(key) => {
+                        onUpdate(block.id, "meta", key);
+                        setIsIconOpen(false);
+                    }}
+                />
+            )}
+        </div>
+    ) : null;
 
     const imageField = fields.image ? (
         <ImageField
@@ -130,6 +176,13 @@ function BlockEditor({ block, onUpdate }) {
                 <LinksEditor value={block.content} onChange={(value) => onUpdate(block.id, "content", value)} />
             </div>
         );
+    } else if (fields.editor === "list") {
+        contentField = (
+            <div>
+                <span className="block-editor__label">Rows</span>
+                <ListEditor value={block.content} onChange={(value) => onUpdate(block.id, "content", value)} />
+            </div>
+        );
     } else if (fields.content) {
         contentField = renderField("content", fields.content, { isLong: fields.long });
     }
@@ -137,12 +190,18 @@ function BlockEditor({ block, onUpdate }) {
     return (
         <div className="block-editor">
             {fields.urlFirst && urlField}
-            {titleField}
-            {imageField}
-            {!fields.urlFirst && !fields.urlLast && urlField}
-            {contentField}
-            {fields.meta && renderField("meta", fields.meta)}
-            {fields.urlLast && urlField}
+
+            {showDetails && (
+                <>
+                    {titleField}
+                    {iconField}
+                    {imageField}
+                    {!fields.urlFirst && !fields.urlLast && urlField}
+                    {contentField}
+                    {fields.meta && renderField("meta", fields.meta)}
+                    {fields.urlLast && urlField}
+                </>
+            )}
         </div>
     );
 }

@@ -1,0 +1,23 @@
+.tag-block__heading {
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.tag-block__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-block__chip {
+    padding: 6px 12px;
+    border: 1px solid var(--t-border-hover);
+    border-radius: 9999px;
+    background-color: var(--t-card);
+    font-size: 12.5px;
+    font-weight: 500;
+}

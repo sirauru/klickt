@@ -1,0 +1,9 @@
+.theme-scope {
+    --t-border: color-mix(in srgb, var(--t-text) 8%, transparent);
+    --t-border-hover: color-mix(in srgb, var(--t-text) 18%, transparent);
+    --t-soft: color-mix(in srgb, var(--t-text) 6%, transparent);
+    --t-muted: color-mix(in srgb, var(--t-text) 55%, transparent);
+
+    background-color: var(--t-bg);
+    color: var(--t-text);
+}

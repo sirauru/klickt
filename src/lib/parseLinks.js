@@ -1,13 +1,14 @@
 import { splitList } from "./splitList";
 import { guessLabel } from "./linkLabel";
+import { resolveIcon } from "./linkIcons";
 import { toSafeUrl } from "./safeUrl";
 
 /*
  * DOCU: Read the rows stored in a Links block
- * Each line is "label|url". Both parts can be empty. Values are not trimmed so typing spaces works.
+ * Each line is "label|url|icon". Label and icon are optional. Values are not trimmed so typing spaces works.
  * Old content such as "GitHub, LinkedIn" on one line is split by commas.
  * @param {string} content - Block content
- * @returns {Array<{label: string, url: string}>} - Rows in order
+ * @returns {Array<{label: string, url: string, icon: string}>} - Rows in order
  *
  */
 export function parseLinkRows(content) {
@@ -22,35 +23,38 @@ export function parseLinkRows(content) {
     return lines
         .filter((line) => line.trim() !== "")
         .map((line) => {
-            const [label, ...rest] = line.split("|");
+            const [label = "", url = "", icon = ""] = line.split("|");
 
-            return { label, url: rest.join("|") };
+            return { label, url, icon: icon.trim() };
         });
 }
 
 /*
  * DOCU: Turn rows back into the stored text
- * @param {Array<{label: string, url: string}>} rows - Rows from the editor
- * @returns {string} - Text with one "label|url" line per row
+ * @param {Array<{label: string, url: string, icon: string}>} rows - Rows from the editor
+ * @returns {string} - Text with one line per row
  *
  */
 export function serializeLinkRows(rows) {
-    return rows.map(({ label, url }) => `${label}|${url}`).join("\n");
+    return rows
+        .map(({ label, url, icon }) => (icon ? `${label}|${url}|${icon}` : `${label}|${url}`))
+        .join("\n");
 }
 
 /*
  * DOCU: Build the links to show on the page
- * An empty label becomes the label guessed from the URL. Empty rows and unsafe links are dropped.
+ * An empty label becomes the label guessed from the URL. Rows with no label are dropped.
  * @param {string} content - Block content
- * @returns {Array<{label: string, url: string}>} - Links with safe URLs
+ * @returns {Array<{label: string, url: string, icon: string}>} - Links with safe URLs and a resolved icon key
  *
  */
 export function parseLinks(content) {
     return parseLinkRows(content)
         .map((row) => {
             const url = toSafeUrl(row.url);
+            const label = row.label.trim() || guessLabel(url);
 
-            return { label: row.label.trim() || guessLabel(url), url };
+            return { label, url, icon: resolveIcon(row.icon, url).key };
         })
         .filter((item) => item.label);
 }

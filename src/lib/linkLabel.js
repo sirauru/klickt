@@ -1,39 +1,5 @@
+import { findIconByUrl } from "./linkIcons";
 import { toSafeUrl } from "./safeUrl";
-
-const PLATFORMS = [
-    ["github.com", "GitHub"],
-    ["gitlab.com", "GitLab"],
-    ["linkedin.com", "LinkedIn"],
-    ["x.com", "X"],
-    ["twitter.com", "X"],
-    ["instagram.com", "Instagram"],
-    ["facebook.com", "Facebook"],
-    ["threads.net", "Threads"],
-    ["bsky.app", "Bluesky"],
-    ["youtube.com", "YouTube"],
-    ["youtu.be", "YouTube"],
-    ["tiktok.com", "TikTok"],
-    ["twitch.tv", "Twitch"],
-    ["behance.net", "Behance"],
-    ["dribbble.com", "Dribbble"],
-    ["figma.com", "Figma"],
-    ["medium.com", "Medium"],
-    ["dev.to", "DEV"],
-    ["codepen.io", "CodePen"],
-    ["stackoverflow.com", "Stack Overflow"],
-    ["leetcode.com", "LeetCode"],
-    ["kaggle.com", "Kaggle"],
-    ["npmjs.com", "npm"],
-    ["notion.so", "Notion"],
-    ["spotify.com", "Spotify"],
-    ["discord.gg", "Discord"],
-    ["discord.com", "Discord"],
-    ["t.me", "Telegram"],
-    ["wa.me", "WhatsApp"],
-    ["whatsapp.com", "WhatsApp"],
-    ["reddit.com", "Reddit"],
-    ["pinterest.com", "Pinterest"],
-];
 
 /*
  * DOCU: Guess a link label from the address
@@ -50,23 +16,34 @@ export function guessLabel(value) {
         return "";
     }
 
-    if (safe.startsWith("mailto:")) {
-        return "Email";
+    const icon = findIconByUrl(safe);
+
+    if (icon) {
+        return icon.label;
     }
 
     try {
-        const host = new URL(safe).hostname.replace(/^www\./, "").toLowerCase();
-        const match = PLATFORMS.find(([domain]) => host === domain || host.endsWith(`.${domain}`));
-
-        return match ? match[1] : host;
+        return new URL(safe).hostname.replace(/^www\./, "").toLowerCase();
     } catch (error) {
         return "";
     }
 }
 
+const EMPTY_TITLES = {
+    link: "New link",
+    links: "Socials",
+    project: "New project",
+    text: "Text",
+    youtube: "New video",
+    image: "New image",
+    list: "New list",
+    tags: "Skills",
+};
+
 /*
  * DOCU: Pick the title to show for a block in lists
  * A Link block without a title uses the label guessed from its URL.
+ * A block without a title falls back to a name for its type.
  * @param {Object} block - Editor block
  * @returns {string} - Title text
  *
@@ -77,10 +54,14 @@ export function getBlockTitle(block) {
     }
 
     if (block.type === "link") {
-        return guessLabel(block.url) || "Untitled";
+        const label = guessLabel(block.url);
+
+        if (label) {
+            return label;
+        }
     }
 
-    return "Untitled";
+    return EMPTY_TITLES[block.type] || "Untitled";
 }
 
 const ACTION_LABELS = [

@@ -1,0 +1,40 @@
+.list-block__heading {
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.list-block__card {
+    overflow: hidden;
+    border: 1px solid var(--t-border);
+    border-radius: 14px;
+    background-color: var(--t-card);
+}
+
+.list-block__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+}
+
+.list-block__row + .list-block__row {
+    border-top: 1px solid var(--t-border);
+}
+
+.list-block__label-text {
+    min-width: 0;
+    font-weight: 500;
+}
+
+.list-block__detail {
+    margin-left: auto;
+    color: var(--t-muted);
+    font-size: 13px;
+    text-align: right;
+}

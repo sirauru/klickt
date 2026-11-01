@@ -1,0 +1,180 @@
+/*
+ * DOCU: Block builders that keep the template data short
+ * Rows of a Socials block are written as "label|url|icon". Sample rows have no url on purpose,
+ * so a template never links to a real person's account.
+ */
+const text = (title, content) => ({ type: "text", title, content, meta: "", url: "" });
+const tags = (title, items) => ({ type: "tags", title, content: items.join(", "), meta: "", url: "" });
+const project = (title, tagList, year) => ({ type: "project", title, content: tagList, meta: year, url: "" });
+const video = (title) => ({ type: "youtube", title, content: "", meta: "", url: "" });
+const image = (title, caption) => ({ type: "image", title, content: caption, meta: "", url: "" });
+const list = (title, rows) => ({
+    type: "list",
+    title,
+    content: rows.map(([label, detail]) => `${label}|${detail}`).join("\n"),
+    meta: "",
+    url: "",
+});
+const socials = (title, rows) => ({
+    type: "links",
+    title,
+    content: rows.map(([label, icon]) => `${label}||${icon}`).join("\n"),
+    meta: "",
+    url: "",
+});
+const link = (title, url, icon, description) => ({
+    type: "link",
+    title,
+    content: description,
+    meta: icon,
+    url,
+});
+
+export const TEMPLATES = [
+    {
+        id: "blank",
+        name: "Blank",
+        tagline: "Start from scratch.",
+        themeKey: "minimal",
+        blocks: [],
+    },
+    {
+        id: "developer",
+        name: "Developer",
+        tagline: "Projects, skills, and where to find you.",
+        themeKey: "minimal",
+        blocks: [
+            text(
+                "About",
+                "Full-stack developer building web apps with React and Node.js. I like clear code, small pull requests, and shipping things people actually use."
+            ),
+            tags("Skills", ["JavaScript", "React", "Next.js", "Node.js", "MySQL", "Git"]),
+            project("Inventory Tracker", "React, Node.js, MySQL", "2025"),
+            project("Booking System", "PHP, MySQL", "2024"),
+            project("Weather Dashboard", "JavaScript, REST API", "2023"),
+            socials("Find me online", [
+                ["GitHub", "github"],
+                ["LinkedIn", "linkedin"],
+                ["Email", "mail"],
+            ]),
+        ],
+    },
+    {
+        id: "streamer",
+        name: "Streamer",
+        tagline: "Live links, schedule, setup, and community.",
+        themeKey: "dark",
+        blocks: [
+            socials("Watch me live", [
+                ["Twitch", "twitch"],
+                ["YouTube", "youtube"],
+                ["Kick", "kick"],
+            ]),
+            video("Stream highlights"),
+            list("Stream schedule", [
+                ["Monday", "8 PM · Ranked grind"],
+                ["Wednesday", "8 PM · Viewer games"],
+                ["Friday", "9 PM · Variety night"],
+                ["Sunday", "3 PM · Chill and chat"],
+            ]),
+            tags("Games I play", ["Valorant", "Minecraft", "Apex Legends", "Elden Ring", "Genshin Impact"]),
+            list("My setup", [
+                ["Mic", "USB condenser"],
+                ["Camera", "1080p webcam"],
+                ["Keyboard", "Mechanical, brown switches"],
+                ["PC", "Ryzen 5, RTX 3060, 16 GB RAM"],
+            ]),
+            socials("Join the community", [
+                ["Discord", "discord"],
+                ["Steam", "steam"],
+                ["TikTok", "tiktok"],
+                ["Instagram", "instagram"],
+            ]),
+            link("Support the stream", "https://example.com/support", "kofi", "Every bit helps me stream more."),
+        ],
+    },
+    {
+        id: "creator",
+        name: "Creator",
+        tagline: "Videos, platforms, and brand inquiries.",
+        themeKey: "pink",
+        blocks: [
+            video("Latest video"),
+            socials("Follow me", [
+                ["Instagram", "instagram"],
+                ["TikTok", "tiktok"],
+                ["YouTube", "youtube"],
+                ["X", "x"],
+            ]),
+            tags("What I make", ["Tutorials", "Vlogs", "Reviews", "Behind the scenes"]),
+            link("Join the newsletter", "https://example.com/newsletter", "mail", "A short note every Friday."),
+            link("Shop my presets", "https://example.com/shop", "shop", "The presets and templates I use."),
+            list("Work with me", [
+                ["Brand partnerships", "Open for bookings"],
+                ["Media kit", "Available on request"],
+                ["Reply time", "Within 2 business days"],
+            ]),
+        ],
+    },
+    {
+        id: "resume",
+        name: "Resume",
+        tagline: "Skills, experience, and a resume to download.",
+        themeKey: "blue",
+        blocks: [
+            text(
+                "Summary",
+                "Computer science graduate with hands-on experience in web development and databases. Looking for a junior developer role where I can learn fast and contribute early."
+            ),
+            tags("Skills", ["HTML and CSS", "JavaScript", "React", "PHP", "MySQL", "Git"]),
+            list("Experience", [
+                ["Junior Web Developer", "Company name · 2024 – Present"],
+                ["IT Intern", "Company name · 2023"],
+            ]),
+            list("Education", [
+                ["BS Computer Science", "University name · 2020 – 2024"],
+                ["High School Diploma", "School name · 2016 – 2020"],
+            ]),
+            project("Capstone Project", "Laravel, MySQL", "2024"),
+            project("Portfolio Website", "Next.js", "2025"),
+            link("Download resume", "https://example.com/resume.pdf", "file", "PDF, updated this month."),
+            socials("Contact", [
+                ["LinkedIn", "linkedin"],
+                ["GitHub", "github"],
+                ["Email", "mail"],
+            ]),
+        ],
+    },
+    {
+        id: "freelancer",
+        name: "Freelancer",
+        tagline: "Services, process, and a way to book you.",
+        themeKey: "green",
+        blocks: [
+            text(
+                "About",
+                "I help small businesses get online with simple, fast websites. Clear timelines, honest pricing, and one point of contact from start to launch."
+            ),
+            list("Services", [
+                ["Landing page", "1 – 2 weeks"],
+                ["Business website", "3 – 4 weeks"],
+                ["Online store", "4 – 6 weeks"],
+                ["Monthly care plan", "Cancel anytime"],
+            ]),
+            link("Book a free call", "https://example.com/book", "calendar", "15 minutes, no obligation."),
+            image("Recent work", "A project I am proud of."),
+            list("How it works", [
+                ["1. Quick chat", "We talk about your goals"],
+                ["2. Proposal", "Scope and price in writing"],
+                ["3. Build", "Weekly progress updates"],
+                ["4. Launch", "Handover and training"],
+            ]),
+            socials("Contact", [
+                ["Messenger", "messenger"],
+                ["WhatsApp", "whatsapp"],
+                ["Facebook", "facebook"],
+                ["Email", "mail"],
+            ]),
+        ],
+    },
+];

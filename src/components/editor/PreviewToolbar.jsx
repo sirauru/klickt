@@ -33,7 +33,7 @@ function PreviewToolbar({ device, username, onDeviceChange }) {
                 </div>
 
                 <p className="preview-toolbar__url">
-                    {SITE_DOMAIN}/{username || "jc"}
+                    {SITE_DOMAIN}/{username}
                 </p>
             </div>
         </div>

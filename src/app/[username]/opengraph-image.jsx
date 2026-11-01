@@ -54,7 +54,7 @@ export default async function Image({ params }) {
                             height: 112,
                             borderRadius: 56,
                             background: theme.accent,
-                            color: theme.badgeText,
+                            color: theme.onAccent,
                             fontSize: 44,
                             fontWeight: 700,
                         }}

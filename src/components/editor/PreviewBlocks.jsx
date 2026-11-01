@@ -1,25 +1,45 @@
 import PropTypes from "prop-types";
+import PreviewGhost from "./PreviewGhost";
 import PreviewWork from "./PreviewWork";
 import PreviewVideo from "./PreviewVideo";
 import PreviewLinks from "./PreviewLinks";
+import PreviewList from "./PreviewList";
+import PreviewTags from "./PreviewTags";
 import PreviewText from "./PreviewText";
 import PreviewImage from "./PreviewImage";
+import { isBlockEmpty } from "@/lib/blockState";
+import { resolveIcon } from "@/lib/linkIcons";
 import { guessLabel } from "@/lib/linkLabel";
 import { parseLinks } from "@/lib/parseLinks";
+import { parseListItems } from "@/lib/parseList";
 import { toSafeUrl } from "@/lib/safeUrl";
+import { splitList } from "@/lib/splitList";
 import "./PreviewBlocks.css";
 
 /*
- * DOCU: Group consecutive project blocks so they share one "Selected Work" heading
- * @param {Array} blocks - Block list from the editor state
+ * DOCU: Group the blocks into sections to draw
+ * Consecutive project blocks share one "Selected Work" heading. In the editor an empty block
+ * becomes a skeleton card. On the live page empty blocks are left out.
+ * @param {Array} blocks - Editor blocks
+ * @param {boolean} isLive - True on the public page
  * @returns {Array} - Groups shaped as { key, type, items }
  *
  */
-const groupBlocks = (blocks) => {
+const groupBlocks = (blocks, isLive) => {
     const groups = [];
     let projectCount = 0;
 
     blocks.forEach((block) => {
+        const isEmpty = isBlockEmpty(block, isLive);
+
+        if (isEmpty) {
+            if (!isLive) {
+                groups.push({ key: block.id, type: "ghost", items: [{ block }] });
+            }
+
+            return;
+        }
+
         const last = groups[groups.length - 1];
 
         if (block.type === "project") {
@@ -43,14 +63,18 @@ const groupBlocks = (blocks) => {
 };
 
 function PreviewBlocks({ blocks, isLive = false }) {
-    if (blocks.length === 0) {
+    const groups = groupBlocks(blocks, isLive);
+
+    if (groups.length === 0) {
         return isLive ? null : <p className="preview-empty">No blocks yet. Add one from the sidebar.</p>;
     }
 
-    const sections = groupBlocks(blocks).map((group) => {
+    const sections = groups.map((group) => {
         const first = group.items[0].block;
 
         switch (group.type) {
+            case "ghost":
+                return <PreviewGhost key={group.key} block={first} />;
             case "project":
                 return <PreviewWork key={group.key} items={group.items} isLive={isLive} />;
             case "youtube":
@@ -68,11 +92,14 @@ function PreviewBlocks({ blocks, isLive = false }) {
                     <PreviewLinks
                         key={group.key}
                         title={first.title}
-                        items={parseLinks(first.content).map((item) => ({
-                            label: item.label,
-                            note: "",
-                            href: item.url,
-                        }))}
+                        items={parseLinks(first.content)
+                            .filter((item) => !isLive || item.url)
+                            .map((item) => ({
+                                label: item.label,
+                                note: "",
+                                href: item.url,
+                                icon: item.icon,
+                            }))}
                         isLive={isLive}
                     />
                 );
@@ -86,11 +113,16 @@ function PreviewBlocks({ blocks, isLive = false }) {
                                 label: first.title || guessLabel(first.url) || "Untitled link",
                                 note: first.content,
                                 href: toSafeUrl(first.url),
+                                icon: resolveIcon(first.meta, first.url).key,
                             },
                         ]}
                         isLive={isLive}
                     />
                 );
+            case "list":
+                return <PreviewList key={group.key} title={first.title} rows={parseListItems(first.content)} />;
+            case "tags":
+                return <PreviewTags key={group.key} title={first.title} items={splitList(first.content)} />;
             case "image":
                 return (
                     <PreviewImage

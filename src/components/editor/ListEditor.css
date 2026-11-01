@@ -1,0 +1,74 @@
+.list-editor {
+    margin-top: 4px;
+}
+
+.list-editor__empty {
+    margin-bottom: 8px;
+    color: #8a8a8e;
+    font-size: 12px;
+}
+
+.list-editor__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.list-editor__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 6px;
+}
+
+.list-editor__input {
+    display: block;
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.list-editor__input:focus {
+    border-color: #000;
+}
+
+.list-editor__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    color: #8a8a8e;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.list-editor__remove:hover {
+    background-color: #ffe9e9;
+    color: #e5484d;
+}
+
+.list-editor__add {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px dashed #c8c6c1;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.list-editor__add:hover {
+    border-color: #000;
+    background-color: #f6f5f2;
+}
+
+.list-editor__add:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

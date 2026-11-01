@@ -43,3 +43,27 @@
     color: #8a8a8e;
     font-size: 11px;
 }
+
+.block-editor__icon-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 13px;
+    text-align: left;
+    transition: border-color 0.15s;
+}
+
+.block-editor__icon-button:hover,
+.block-editor__icon-button[aria-expanded="true"] {
+    border-color: #000;
+}
+
+.block-editor__icon-name {
+    flex: 1 1 0%;
+}

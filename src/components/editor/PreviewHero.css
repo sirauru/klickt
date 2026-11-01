@@ -1,11 +1,7 @@
 .preview-hero {
     padding: 40px 28px 32px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid var(--t-border);
     text-align: center;
-}
-
-[data-theme="dark"] .preview-hero {
-    border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 .preview-hero__inner {
@@ -25,21 +21,20 @@
     justify-content: center;
     width: 72px;
     height: 72px;
+    overflow: hidden;
     border-radius: 9999px;
-    background-color: #111;
+    background-color: var(--t-avatar);
     color: #fff;
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.025em;
-    box-shadow: 0 0 0 2px var(--frame-bg), 0 0 0 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 2px var(--t-bg), 0 0 0 calc(2px + var(--t-ring-width)) var(--t-ring);
 }
 
-[data-theme="dark"] .preview-hero__avatar {
-    background-color: #222;
-}
-
-[data-theme="bold"] .preview-hero__avatar {
-    box-shadow: 0 0 0 2px var(--frame-bg), 0 0 0 6px #ffe55c;
+.preview-hero__avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .preview-hero__badge {
@@ -51,12 +46,10 @@
     justify-content: center;
     width: 24px;
     height: 24px;
-    border: 2px solid var(--frame-bg);
+    border: 2px solid var(--t-bg);
     border-radius: 9999px;
-    background-color: var(--frame-accent);
-    color: var(--frame-badge-text);
-    font-size: 10px;
-    font-weight: 500;
+    background-color: var(--t-accent);
+    color: var(--t-on-accent);
 }
 
 .preview-hero__name {
@@ -75,7 +68,9 @@
 
 .preview-hero__pills {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     margin-top: 4px;
 }
@@ -87,29 +82,14 @@
 }
 
 .preview-hero__pill--status {
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background-color: rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--t-border-hover);
+    background-color: var(--t-soft);
     font-weight: 500;
     letter-spacing: 0.025em;
     text-transform: uppercase;
 }
 
-[data-theme="dark"] .preview-hero__pill--status {
-    border-color: rgba(255, 255, 255, 0.15);
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
 .preview-hero__pill--place {
-    background-color: #000;
-    color: #fff;
-}
-
-.preview-hero__avatar {
-    overflow: hidden;
-}
-
-.preview-hero__avatar-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    background-color: var(--t-button);
+    color: var(--t-on-button);
 }

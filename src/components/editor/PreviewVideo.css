@@ -13,15 +13,14 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--t-border);
     border-radius: 14px;
-    background-color: #f6f5f2;
+    background-color: #111;
     text-align: left;
 }
 
-[data-theme="dark"] .video-card {
-    border-color: rgba(255, 255, 255, 0.1);
-    background-color: #222;
+.video-card--playing {
+    background-color: #000;
 }
 
 .video-card__bg {
@@ -41,6 +40,20 @@
     background-color: #111;
 }
 
+.video-card__thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-card__frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 .video-card__play {
     position: absolute;
     inset: 0;
@@ -53,8 +66,11 @@
     border-radius: 9999px;
     background-color: #fff;
     color: #000;
-    font-weight: 500;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.video-card__play svg {
+    margin-left: 2px;
 }
 
 .video-card__caption {
@@ -78,26 +94,4 @@
     display: block;
     font-size: 10px;
     opacity: 0.7;
-}
-
-.video-card__thumb {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.video-card--playing {
-    background-color: #000;
-}
-
-.video-card__frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.video-card__play svg {
-    margin-left: 2px;
 }
