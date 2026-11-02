@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import "./PreviewTags.css";
 
 function PreviewTags({ title, items }) {
@@ -15,10 +14,5 @@ function PreviewTags({ title, items }) {
         </section>
     );
 }
-
-PreviewTags.propTypes = {
-    title: PropTypes.string.isRequired,
-    items: PropTypes.arrayOf(PropTypes.string).isRequired,
-};
 
 export default PreviewTags;

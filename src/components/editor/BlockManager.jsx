@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import BlockEditor from "./BlockEditor";
 import Icon from "@/components/ui/Icon";
 import { BLOCK_ICONS, QUICK_ADD } from "@/data/siteData";
@@ -352,22 +351,5 @@ function BlockManager({ blocks, selectedBlockId, onAdd, onRemove, onToggleSelect
         </section>
     );
 }
-
-BlockManager.propTypes = {
-    blocks: PropTypes.arrayOf(
-        PropTypes.shape({
-            id: PropTypes.string.isRequired,
-            type: PropTypes.string.isRequired,
-            title: PropTypes.string.isRequired,
-            content: PropTypes.string.isRequired,
-        })
-    ).isRequired,
-    selectedBlockId: PropTypes.string,
-    onAdd: PropTypes.func.isRequired,
-    onRemove: PropTypes.func.isRequired,
-    onToggleSelect: PropTypes.func.isRequired,
-    onUpdate: PropTypes.func.isRequired,
-    onMove: PropTypes.func.isRequired,
-};
 
 export default BlockManager;

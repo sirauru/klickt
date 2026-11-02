@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
 import { getFileUrl } from "@/lib/fileUrl";
@@ -37,13 +36,5 @@ function PreviewFile({ title, description, size, filePath, isLive = false }) {
         </section>
     );
 }
-
-PreviewFile.propTypes = {
-    title: PropTypes.string.isRequired,
-    description: PropTypes.string,
-    size: PropTypes.string,
-    filePath: PropTypes.string,
-    isLive: PropTypes.bool,
-};
 
 export default PreviewFile;

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import TemplateThumb from "./TemplateThumb";
 import Icon from "@/components/ui/Icon";
 import { TEMPLATES } from "@/data/templates";
@@ -100,9 +99,5 @@ function TemplatePicker({ onSelect }) {
         </section>
     );
 }
-
-TemplatePicker.propTypes = {
-    onSelect: PropTypes.func.isRequired,
-};
 
 export default TemplatePicker;

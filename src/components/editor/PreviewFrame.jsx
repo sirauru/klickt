@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import PreviewHero from "./PreviewHero";
 import PreviewBlocks from "./PreviewBlocks";
 import PreviewContact from "./PreviewContact";
@@ -53,18 +52,5 @@ function PreviewFrame({
         </div>
     );
 }
-
-PreviewFrame.propTypes = {
-    device: PropTypes.string.isRequired,
-    themeKey: PropTypes.string.isRequired,
-    theme: PropTypes.object.isRequired,
-    displayName: PropTypes.string.isRequired,
-    bio: PropTypes.string.isRequired,
-    status: PropTypes.string,
-    location: PropTypes.string,
-    avatarPath: PropTypes.string,
-    contact: PropTypes.string,
-    blocks: PropTypes.array.isRequired,
-};
 
 export default PreviewFrame;

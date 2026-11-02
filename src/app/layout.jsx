@@ -18,6 +18,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata = {
     metadataBase: new URL(getSiteUrl()),
     title: "Klickt",
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
     description: "Klickt turns your projects, videos, socials, and files into one page with a single link.",
     openGraph: { siteName: "Klickt", type: "website" },
 };

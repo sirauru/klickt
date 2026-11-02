@@ -4,14 +4,16 @@ import BlocksSection from "@/components/landing/BlocksSection";
 import TemplatesSection from "@/components/landing/TemplatesSection";
 import StepsSection from "@/components/landing/StepsSection";
 import DetailsSection from "@/components/landing/DetailsSection";
-import LandingFooter from "@/components/landing/LandingFooter"
+import LandingFooter from "@/components/landing/LandingFooter";
+import JsonLd from "@/components/seo/JsonLd";
+import { getSiteUrl } from "@/lib/getSiteUrl";
 import "@/components/landing/Landing.css";
 
 const DESCRIPTION =
     "Klickt turns projects, videos, and socials into one page. Pick a template, edit beside a live preview, and publish in one click.";
 
 export const metadata = {
-    title: { absolute: "Klickt · One link for everything you build" },
+    title: { absolute: "Klickt · Link in bio page builder for projects, videos, and socials" },
     description: DESCRIPTION,
     alternates: { canonical: "/" },
     openGraph: {
@@ -29,8 +31,19 @@ export const metadata = {
 };
 
 function Page() {
+    const siteUrl = getSiteUrl();
+
     return (
         <div className="landing">
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        { "@type": "WebSite", name: "Klickt", url: siteUrl },
+                        { "@type": "Organization", name: "Klickt", url: siteUrl, logo: `${siteUrl}/icon.svg` },
+                    ],
+                }}
+            />
             <LandingNav />
 
             <main>

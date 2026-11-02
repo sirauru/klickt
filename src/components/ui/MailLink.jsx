@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import { copyText } from "@/lib/clipboard";
 import "./MailLink.css";
 
@@ -145,11 +144,5 @@ function MailLink({ href, className, children }) {
         </div>
     );
 }
-
-MailLink.propTypes = {
-    href: PropTypes.string.isRequired,
-    className: PropTypes.string.isRequired,
-    children: PropTypes.node.isRequired,
-};
 
 export default MailLink;

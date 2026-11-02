@@ -10,3 +10,34 @@
     gap: 28px;
     padding: 28px 20px;
 }
+
+.showcase .video-card__bg-top {
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient(135deg, #2c2c33, #18181c 55%, #25252b);
+}
+
+.showcase .video-card__bg-bottom {
+    background-color: #0c0c0e;
+}
+
+.showcase .video-card__bg-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: showcase-shimmer 2.6s ease-in-out infinite;
+}
+
+@keyframes showcase-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .showcase .video-card__bg-top::after {
+        animation: none;
+    }
+}

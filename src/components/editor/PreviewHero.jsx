@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { getImageUrl } from "@/lib/imageUrl";
 import { getInitials } from "@/lib/getInitials";
@@ -38,13 +37,5 @@ function PreviewHero({ displayName, bio, status, location, avatarPath }) {
         </header>
     );
 }
-
-PreviewHero.propTypes = {
-    displayName: PropTypes.string.isRequired,
-    bio: PropTypes.string.isRequired,
-    status: PropTypes.string,
-    location: PropTypes.string,
-    avatarPath: PropTypes.string,
-};
 
 export default PreviewHero;

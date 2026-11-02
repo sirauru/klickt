@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import ProfileCard from "./ProfileCard";
 import TemplatePicker from "./TemplatePicker";
 import ThemePicker from "./ThemePicker";
@@ -90,42 +89,5 @@ function Sidebar({
         </aside>
     );
 }
-
-Sidebar.propTypes = {
-    displayName: PropTypes.string.isRequired,
-    bio: PropTypes.string.isRequired,
-    status: PropTypes.string.isRequired,
-    location: PropTypes.string.isRequired,
-    contact: PropTypes.string.isRequired,
-    avatarPath: PropTypes.string.isRequired,
-    onNameChange: PropTypes.func.isRequired,
-    onAvatarChange: PropTypes.func.isRequired,
-    onBioChange: PropTypes.func.isRequired,
-    onStatusChange: PropTypes.func.isRequired,
-    onLocationChange: PropTypes.func.isRequired,
-    onContactChange: PropTypes.func.isRequired,
-    themeKey: PropTypes.string.isRequired,
-    onThemeChange: PropTypes.func.isRequired,
-    onSelectTemplate: PropTypes.func.isRequired,
-    blocks: PropTypes.arrayOf(
-        PropTypes.shape({
-            id: PropTypes.string.isRequired,
-            type: PropTypes.string.isRequired,
-            title: PropTypes.string.isRequired,
-            content: PropTypes.string.isRequired,
-        })
-    ).isRequired,
-    selectedBlockId: PropTypes.string,
-    onAddBlock: PropTypes.func.isRequired,
-    onRemoveBlock: PropTypes.func.isRequired,
-    onUpdateBlock: PropTypes.func.isRequired,
-    onMoveBlock: PropTypes.func.isRequired,
-    onToggleSelectBlock: PropTypes.func.isRequired,
-    username: PropTypes.string.isRequired,
-    usernameError: PropTypes.string,
-    onUsernameChange: PropTypes.func.isRequired,
-    saveStatus: PropTypes.string.isRequired,
-    isPublished: PropTypes.bool.isRequired,
-};
 
 export default Sidebar;

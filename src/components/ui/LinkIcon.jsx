@@ -1,5 +1,4 @@
 import { useId } from "react";
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 
 /*
@@ -44,16 +43,5 @@ function LinkIcon({ icon, size = 18 }) {
 
     return <Icon name={icon.name} size={size} />;
 }
-
-LinkIcon.propTypes = {
-    icon: PropTypes.shape({
-        kind: PropTypes.string.isRequired,
-        path: PropTypes.string,
-        name: PropTypes.string,
-        color: PropTypes.string,
-        gradient: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.string)),
-    }),
-    size: PropTypes.number,
-};
 
 export default LinkIcon;

@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { createClient } from "@/lib/supabase/client";
 import { getInitials } from "@/lib/getInitials";
@@ -92,12 +91,5 @@ function AvatarPicker({ displayName, avatarPath, onChange, onError }) {
         </div>
     );
 }
-
-AvatarPicker.propTypes = {
-    displayName: PropTypes.string.isRequired,
-    avatarPath: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-    onError: PropTypes.func.isRequired,
-};
 
 export default AvatarPicker;

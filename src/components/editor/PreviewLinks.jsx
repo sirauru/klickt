@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
 import LinkIcon from "@/components/ui/LinkIcon";
@@ -30,18 +29,5 @@ function PreviewLinks({ title, items, isLive = false }) {
         </section>
     );
 }
-
-PreviewLinks.propTypes = {
-    title: PropTypes.string.isRequired,
-    items: PropTypes.arrayOf(
-        PropTypes.shape({
-            label: PropTypes.string.isRequired,
-            note: PropTypes.string,
-            href: PropTypes.string,
-            icon: PropTypes.string,
-        })
-    ).isRequired,
-    isLive: PropTypes.bool,
-};
 
 export default PreviewLinks;

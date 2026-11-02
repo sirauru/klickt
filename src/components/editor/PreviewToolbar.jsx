@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import { DEVICES, SITE_DOMAIN } from "@/data/siteData";
 import "./PreviewToolbar.css";
 
@@ -39,11 +38,5 @@ function PreviewToolbar({ device, username, onDeviceChange }) {
         </div>
     );
 }
-
-PreviewToolbar.propTypes = {
-    device: PropTypes.string.isRequired,
-    username: PropTypes.string.isRequired,
-    onDeviceChange: PropTypes.func.isRequired,
-};
 
 export default PreviewToolbar;

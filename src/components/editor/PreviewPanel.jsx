@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import PreviewToolbar from "./PreviewToolbar";
 import PreviewFrame from "./PreviewFrame";
 import { THEMES } from "@/data/siteData";
@@ -42,19 +41,5 @@ function PreviewPanel({
         </main>
     );
 }
-
-PreviewPanel.propTypes = {
-    device: PropTypes.string.isRequired,
-    onDeviceChange: PropTypes.func.isRequired,
-    themeKey: PropTypes.string.isRequired,
-    displayName: PropTypes.string.isRequired,
-    bio: PropTypes.string.isRequired,
-    status: PropTypes.string,
-    location: PropTypes.string,
-    avatarPath: PropTypes.string,
-    contact: PropTypes.string,
-    username: PropTypes.string.isRequired,
-    blocks: PropTypes.array.isRequired,
-};
 
 export default PreviewPanel;

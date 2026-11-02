@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import MailLink from "@/components/ui/MailLink";
 
 /*
@@ -20,7 +19,7 @@ function ActionTarget({ className, href, isLive, children }) {
         }
 
         return (
-            <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+            <a className={className} href={href} target="_blank" rel="noopener noreferrer ugc nofollow">
                 {children}
             </a>
         );
@@ -28,12 +27,5 @@ function ActionTarget({ className, href, isLive, children }) {
 
     return <div className={className}>{children}</div>;
 }
-
-ActionTarget.propTypes = {
-    className: PropTypes.string.isRequired,
-    href: PropTypes.string,
-    isLive: PropTypes.bool,
-    children: PropTypes.node.isRequired,
-};
 
 export default ActionTarget;

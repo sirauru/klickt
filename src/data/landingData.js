@@ -37,7 +37,7 @@ export const SHOWCASE_PROFILES = {
     },
 };
 
-export const HERO_TEMPLATE_ID = "developer";
+export const HERO_TEMPLATE_ID = "streamer";
 
 export const SHOWCASE_TEMPLATE_IDS = ["developer", "streamer", "creator", "resume", "freelancer"];
 

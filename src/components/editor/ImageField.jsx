@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { createClient } from "@/lib/supabase/client";
 import { getImageUrl } from "@/lib/imageUrl";
@@ -109,12 +108,5 @@ function ImageField({ label, hint, imagePath, onChange }) {
         </div>
     );
 }
-
-ImageField.propTypes = {
-    label: PropTypes.string.isRequired,
-    hint: PropTypes.string,
-    imagePath: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-};
 
 export default ImageField;

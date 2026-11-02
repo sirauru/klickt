@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PropTypes from "prop-types";
 import { LEGAL_UPDATED, SITE_NAME } from "@/data/siteData";
 import "./LegalPage.css";
 
@@ -84,19 +83,5 @@ function LegalPage({ title, intro, sections, showDate = true, children }) {
         </div>
     );
 }
-
-LegalPage.propTypes = {
-    title: PropTypes.string.isRequired,
-    intro: PropTypes.string.isRequired,
-    sections: PropTypes.arrayOf(
-        PropTypes.shape({
-            id: PropTypes.string,
-            heading: PropTypes.string.isRequired,
-            body: PropTypes.array.isRequired,
-        })
-    ).isRequired,
-    showDate: PropTypes.bool,
-    children: PropTypes.node,
-};
 
 export default LegalPage;

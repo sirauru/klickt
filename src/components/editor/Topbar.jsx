@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import UserMenu from "./UserMenu";
 import Icon from "@/components/ui/Icon";
 import { NAV_ITEMS, SITE_NAME } from "@/data/siteData";
@@ -69,14 +68,5 @@ function Topbar({ isPublished, publishState, pageHref, onPublish, onCopyLink, on
         </header>
     );
 }
-
-Topbar.propTypes = {
-    isPublished: PropTypes.bool.isRequired,
-    publishState: PropTypes.string.isRequired,
-    pageHref: PropTypes.string,
-    onPublish: PropTypes.func.isRequired,
-    onCopyLink: PropTypes.func.isRequired,
-    onUnpublish: PropTypes.func.isRequired,
-};
 
 export default Topbar;

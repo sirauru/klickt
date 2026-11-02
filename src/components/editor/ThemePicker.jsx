@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import { THEMES } from "@/data/siteData";
 import "./ThemePicker.css";
 
@@ -31,10 +30,5 @@ function ThemePicker({ activeKey, onChange }) {
         </section>
     );
 }
-
-ThemePicker.propTypes = {
-    activeKey: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-};
 
 export default ThemePicker;

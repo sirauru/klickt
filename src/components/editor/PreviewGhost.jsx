@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { BLOCK_ICONS, BLOCK_LABELS } from "@/data/siteData";
 import "./PreviewGhost.css";
@@ -34,12 +33,5 @@ function PreviewGhost({ block }) {
         </div>
     );
 }
-
-PreviewGhost.propTypes = {
-    block: PropTypes.shape({
-        type: PropTypes.string.isRequired,
-        title: PropTypes.string,
-    }).isRequired,
-};
 
 export default PreviewGhost;

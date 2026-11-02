@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import PublicPage from "@/components/public/PublicPage";
 import { SITE_NAME } from "@/data/siteData";
+import JsonLd from "@/components/seo/JsonLd";
 import { getPublicPage } from "@/lib/getPublicPage";
+import { getSiteUrl } from "@/lib/getSiteUrl";
 
 const USERNAME_PATTERN = /^[a-z0-9-]{3,30}$/;
 const NOT_FOUND_METADATA = { title: `Page not found · ${SITE_NAME}`, robots: { index: false } };
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }) {
         const description = page.bio || `${name} on ${SITE_NAME}.`;
 
         return {
+            robots: { index: Boolean(page.bio) || page.blocks.length > 0 },
             title: `${name} · ${SITE_NAME}`,
             description,
             alternates: { canonical: `/${username}` },
@@ -75,7 +78,23 @@ async function PublicProfile({ params }) {
         notFound();
     }
 
-    return <PublicPage page={page} username={username} />;
+    return (
+        <>
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "ProfilePage",
+                    mainEntity: {
+                        "@type": "Person",
+                        name: page.displayName || username,
+                        description: page.bio || undefined,
+                        url: `${getSiteUrl()}/${username}`,
+                    },
+                }}
+            />
+            <PublicPage page={page} />
+        </>
+    );
 }
 
 function Page({ params }) {

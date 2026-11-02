@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import PropTypes from "prop-types";
 import "./ConfirmDialog.css";
 
 /*
@@ -84,15 +83,5 @@ function ConfirmDialog({
         </dialog>
     );
 }
-
-ConfirmDialog.propTypes = {
-    title: PropTypes.string.isRequired,
-    message: PropTypes.string.isRequired,
-    confirmLabel: PropTypes.string.isRequired,
-    cancelLabel: PropTypes.string,
-    isDanger: PropTypes.bool,
-    onConfirm: PropTypes.func.isRequired,
-    onCancel: PropTypes.func.isRequired,
-};
 
 export default ConfirmDialog;

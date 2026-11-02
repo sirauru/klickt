@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import IconPicker from "./IconPicker";
 import FileField from "./FileField";
 import ImageField from "./ImageField";
@@ -23,10 +22,20 @@ function BlockEditor({ block, onUpdate }) {
     const fields = BLOCK_FIELDS[block.type] || BLOCK_FIELDS.text;
     const videoId = block.type === "youtube" ? getYouTubeId(block.url) : "";
 
-    const [lookupStatus, setLookupStatus] = useState("idle");
+    const [initialVideoId] = useState(videoId);
+    const [lookup, setLookup] = useState({ id: "", status: "idle" });
     const [isIconOpen, setIsIconOpen] = useState(false);
-    const handledIdRef = useRef(videoId);
     const onUpdateRef = useRef(onUpdate);
+
+    let lookupStatus = "idle";
+
+    if (videoId) {
+        if (lookup.id === videoId) {
+            lookupStatus = lookup.status;
+        } else if (videoId !== initialVideoId) {
+            lookupStatus = "loading";
+        }
+    }
 
     useEffect(() => {
         onUpdateRef.current = onUpdate;
@@ -38,40 +47,32 @@ function BlockEditor({ block, onUpdate }) {
      * so opening the editor never overwrites a title the user typed.
      */
     useEffect(() => {
-        if (!videoId) {
-            setLookupStatus("idle");
-            return;
-        }
-
-        if (videoId === handledIdRef.current) {
+        if (!videoId || videoId === initialVideoId) {
             return;
         }
 
         const controller = new AbortController();
 
-        setLookupStatus("loading");
-
         fetch(`/api/youtube?id=${videoId}`, { signal: controller.signal })
             .then((response) => (response.ok ? response.json() : null))
             .then((info) => {
                 if (!info) {
-                    setLookupStatus("failed");
+                    setLookup({ id: videoId, status: "failed" });
                     return;
                 }
 
-                handledIdRef.current = videoId;
                 onUpdateRef.current(block.id, "title", info.title);
                 onUpdateRef.current(block.id, "meta", info.author);
-                setLookupStatus("done");
+                setLookup({ id: videoId, status: "done" });
             })
             .catch((error) => {
                 if (error.name !== "AbortError") {
-                    setLookupStatus("failed");
+                    setLookup({ id: videoId, status: "failed" });
                 }
             });
 
         return () => controller.abort();
-    }, [videoId, block.id]);
+    }, [videoId, initialVideoId, block.id]);
 
     /*
      * DOCU: Render one labeled field of the block
@@ -220,19 +221,5 @@ function BlockEditor({ block, onUpdate }) {
         </div>
     );
 }
-
-BlockEditor.propTypes = {
-    block: PropTypes.shape({
-        id: PropTypes.string.isRequired,
-        type: PropTypes.string.isRequired,
-        title: PropTypes.string.isRequired,
-        content: PropTypes.string.isRequired,
-        meta: PropTypes.string,
-        url: PropTypes.string,
-        imagePath: PropTypes.string,
-        filePath: PropTypes.string,
-    }).isRequired,
-    onUpdate: PropTypes.func.isRequired,
-};
 
 export default BlockEditor;

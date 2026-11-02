@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
 import { toSafeUrl } from "@/lib/safeUrl";
@@ -18,10 +17,5 @@ function PreviewContact({ contact, isLive = false }) {
         </ActionTarget>
     );
 }
-
-PreviewContact.propTypes = {
-    contact: PropTypes.string,
-    isLive: PropTypes.bool,
-};
 
 export default PreviewContact;

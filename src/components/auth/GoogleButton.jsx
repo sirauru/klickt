@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import "./GoogleButton.css";
 
 function GoogleButton({ onClick }) {
@@ -26,9 +25,5 @@ function GoogleButton({ onClick }) {
         </button>
     );
 }
-
-GoogleButton.propTypes = {
-    onClick: PropTypes.func.isRequired,
-};
 
 export default GoogleButton;

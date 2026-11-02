@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import PreviewHero from "@/components/editor/PreviewHero";
 import PreviewBlocks from "@/components/editor/PreviewBlocks";
 import { SHOWCASE_PROFILES } from "@/data/landingData";
@@ -16,7 +15,7 @@ import "./ShowcasePage.css";
  * @param {string} templateId - Id from TEMPLATES
  *
  */
-function ShowcasePage({ templateId }) {
+function ShowcasePage({ templateId, showGhosts = false }) {
     const template = TEMPLATES.find((item) => item.id === templateId);
     const profile = SHOWCASE_PROFILES[templateId];
 
@@ -37,14 +36,10 @@ function ShowcasePage({ templateId }) {
             />
 
             <div className="showcase__body">
-                <PreviewBlocks blocks={getShowcaseBlocks(template)} />
+                <PreviewBlocks blocks={getShowcaseBlocks(template, showGhosts)} />
             </div>
         </div>
     );
 }
-
-ShowcasePage.propTypes = {
-    templateId: PropTypes.string.isRequired,
-};
 
 export default ShowcasePage;

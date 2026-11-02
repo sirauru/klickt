@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import "./UserMenu.css";
@@ -140,11 +139,5 @@ function UserMenu({ pageHref, isPublished, onUnpublish }) {
         </div>
     );
 }
-
-UserMenu.propTypes = {
-    pageHref: PropTypes.string,
-    isPublished: PropTypes.bool,
-    onUnpublish: PropTypes.func,
-};
 
 export default UserMenu;

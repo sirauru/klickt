@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 import AvatarPicker from "./AvatarPicker";
 import "./ProfileCard.css";
 
@@ -86,7 +85,9 @@ function ProfileCard({
                         value={contact}
                         onChange={(event) => onContactChange(event.target.value)}
                     />
-                    <p className="profile-card__hint">Shows a "Get in touch" button. Leave empty to hide it.</p>
+                    <p className="profile-card__hint">
+                        Shows a &quot;Get in touch&quot; button. Leave empty to hide it.
+                    </p>
                 </div>
 
                 <div className="profile-card__split">
@@ -124,20 +125,5 @@ function ProfileCard({
         </section>
     );
 }
-
-ProfileCard.propTypes = {
-    displayName: PropTypes.string.isRequired,
-    bio: PropTypes.string.isRequired,
-    status: PropTypes.string.isRequired,
-    location: PropTypes.string.isRequired,
-    avatarPath: PropTypes.string.isRequired,
-    onNameChange: PropTypes.func.isRequired,
-    onBioChange: PropTypes.func.isRequired,
-    onStatusChange: PropTypes.func.isRequired,
-    onLocationChange: PropTypes.func.isRequired,
-    onAvatarChange: PropTypes.func.isRequired,
-    contact: PropTypes.string.isRequired,
-    onContactChange: PropTypes.func.isRequired,
-};
 
 export default ProfileCard;

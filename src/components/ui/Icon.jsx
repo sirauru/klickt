@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 
 const ICONS = {
     mail: (
@@ -247,12 +246,5 @@ function Icon({ name, size = 16, strokeWidth = 1.75, className }) {
         </svg>
     );
 }
-
-Icon.propTypes = {
-    name: PropTypes.string.isRequired,
-    size: PropTypes.number,
-    strokeWidth: PropTypes.number,
-    className: PropTypes.string,
-};
 
 export default Icon;

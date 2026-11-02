@@ -40,7 +40,7 @@ function LandingHero() {
                                 aria-label="Example Klickt page, scrollable"
                                 tabIndex={0}
                             >
-                                <ShowcasePage templateId={HERO_TEMPLATE_ID} />
+                                <ShowcasePage templateId={HERO_TEMPLATE_ID} showGhosts />
                             </div>
                         </div>
                     </div>

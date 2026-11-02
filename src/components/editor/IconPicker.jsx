@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 import LinkIcon from "@/components/ui/LinkIcon";
 import { ICON_GROUPS, ICON_LIST } from "@/data/brandIcons";
 import "./IconPicker.css";
@@ -70,11 +69,5 @@ function IconPicker({ value, autoLabel, onSelect }) {
         </div>
     );
 }
-
-IconPicker.propTypes = {
-    value: PropTypes.string.isRequired,
-    autoLabel: PropTypes.string.isRequired,
-    onSelect: PropTypes.func.isRequired,
-};
 
 export default IconPicker;

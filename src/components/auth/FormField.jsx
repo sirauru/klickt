@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 import "./FormField.css";
 
 function FormField({
@@ -81,18 +80,5 @@ function FormField({
         </div>
     );
 }
-
-FormField.propTypes = {
-    id: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired,
-    type: PropTypes.string,
-    value: PropTypes.string.isRequired,
-    error: PropTypes.string,
-    placeholder: PropTypes.string,
-    autoComplete: PropTypes.string,
-    onChange: PropTypes.func.isRequired,
-    onBlur: PropTypes.func.isRequired,
-    children: PropTypes.node,
-};
 
 export default FormField;

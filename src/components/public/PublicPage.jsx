@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PropTypes from "prop-types";
 import PreviewHero from "@/components/editor/PreviewHero";
 import PreviewBlocks from "@/components/editor/PreviewBlocks";
 import PreviewContact from "@/components/editor/PreviewContact";
@@ -36,18 +35,5 @@ function PublicPage({ page }) {
         </div>
     );
 }
-
-PublicPage.propTypes = {
-    page: PropTypes.shape({
-        displayName: PropTypes.string.isRequired,
-        bio: PropTypes.string.isRequired,
-        status: PropTypes.string,
-        location: PropTypes.string,
-        avatarPath: PropTypes.string,
-        contact: PropTypes.string,
-        themeKey: PropTypes.string.isRequired,
-        blocks: PropTypes.array.isRequired,
-    }).isRequired,
-};
 
 export default PublicPage;

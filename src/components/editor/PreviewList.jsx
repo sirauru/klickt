@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import "./PreviewList.css";
 
 function PreviewList({ title, rows }) {
@@ -16,15 +15,5 @@ function PreviewList({ title, rows }) {
         </section>
     );
 }
-
-PreviewList.propTypes = {
-    title: PropTypes.string.isRequired,
-    rows: PropTypes.arrayOf(
-        PropTypes.shape({
-            label: PropTypes.string.isRequired,
-            detail: PropTypes.string.isRequired,
-        })
-    ).isRequired,
-};
 
 export default PreviewList;

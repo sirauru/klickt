@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { getImageUrl } from "@/lib/imageUrl";
 import "./PreviewImage.css";
@@ -28,11 +27,5 @@ function PreviewImage({ title, caption, imagePath }) {
         </section>
     );
 }
-
-PreviewImage.propTypes = {
-    title: PropTypes.string.isRequired,
-    caption: PropTypes.string.isRequired,
-    imagePath: PropTypes.string,
-};
 
 export default PreviewImage;

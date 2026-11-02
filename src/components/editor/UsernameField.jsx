@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import { SITE_DOMAIN } from "@/data/siteData";
 import "./UsernameField.css";
 
@@ -36,11 +35,5 @@ function UsernameField({ username, error, onChange }) {
         </section>
     );
 }
-
-UsernameField.propTypes = {
-    username: PropTypes.string.isRequired,
-    error: PropTypes.string,
-    onChange: PropTypes.func.isRequired,
-};
 
 export default UsernameField;

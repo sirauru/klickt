@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { createClient } from "@/lib/supabase/client";
 import { removeFile, uploadPdf } from "@/lib/fileApi";
@@ -116,13 +115,5 @@ function FileField({ label, hint, filePath, size, onChange }) {
         </div>
     );
 }
-
-FileField.propTypes = {
-    label: PropTypes.string.isRequired,
-    hint: PropTypes.string,
-    filePath: PropTypes.string.isRequired,
-    size: PropTypes.string,
-    onChange: PropTypes.func.isRequired,
-};
 
 export default FileField;

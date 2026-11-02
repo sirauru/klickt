@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 import IconPicker from "./IconPicker";
 import Icon from "@/components/ui/Icon";
 import LinkIcon from "@/components/ui/LinkIcon";
@@ -126,10 +125,5 @@ function LinksEditor({ value, onChange }) {
         </div>
     );
 }
-
-LinksEditor.propTypes = {
-    value: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-};
 
 export default LinksEditor;

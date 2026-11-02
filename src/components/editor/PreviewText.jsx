@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import "./PreviewText.css";
 
 function PreviewText({ title, content }) {
@@ -9,10 +8,5 @@ function PreviewText({ title, content }) {
         </section>
     );
 }
-
-PreviewText.propTypes = {
-    title: PropTypes.string.isRequired,
-    content: PropTypes.string.isRequired,
-};
 
 export default PreviewText;

@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 import { parseListRows, serializeListRows } from "@/lib/parseList";
 import "./ListEditor.css";
@@ -84,10 +83,5 @@ function ListEditor({ value, onChange }) {
         </div>
     );
 }
-
-ListEditor.propTypes = {
-    value: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-};
 
 export default ListEditor;

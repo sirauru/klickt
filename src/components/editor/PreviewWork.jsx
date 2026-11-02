@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
 import { PROJECT_COLORS } from "@/data/siteData";
@@ -66,22 +65,5 @@ function PreviewWork({ items, isLive = false }) {
         </section>
     );
 }
-
-PreviewWork.propTypes = {
-    items: PropTypes.arrayOf(
-        PropTypes.shape({
-            block: PropTypes.shape({
-                id: PropTypes.string.isRequired,
-                title: PropTypes.string.isRequired,
-                content: PropTypes.string.isRequired,
-                meta: PropTypes.string,
-                url: PropTypes.string,
-                imagePath: PropTypes.string,
-            }).isRequired,
-            colorIndex: PropTypes.number.isRequired,
-        })
-    ).isRequired,
-    isLive: PropTypes.bool,
-};
 
 export default PreviewWork;

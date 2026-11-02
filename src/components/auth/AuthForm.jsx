@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import PropTypes from "prop-types";
 import FormField from "./FormField";
 import PasswordChecklist from "./PasswordChecklist";
 import GoogleButton from "./GoogleButton";
@@ -40,6 +39,10 @@ const FIELD_ORDER = {
     signup: ["firstName", "lastName", "email", "password", "confirmPassword"],
 };
 
+const subscribeToNothing = () => () => {};
+const getSearch = () => window.location.search;
+const getServerSearch = () => "";
+
 function AuthForm({ mode }) {
     const router = useRouter();
     const copy = COPY[mode];
@@ -57,17 +60,14 @@ function AuthForm({ mode }) {
     const [errorMessage, setErrorMessage] = useState("");
     const [infoMessage, setInfoMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [isUrlErrorHidden, setIsUrlErrorHidden] = useState(false);
+
+    const search = useSyncExternalStore(subscribeToNothing, getSearch, getServerSearch);
+    const hasUrlError = new URLSearchParams(search).has("error");
+    const shownError = errorMessage || (hasUrlError && !isUrlErrorHidden ? "Sign in failed. Try again." : "");
 
     const errors = validateAuth(mode, formData);
     const passwordChecks = getPasswordChecks(formData.password);
-
-    useEffect(() => {
-        const params = new URLSearchParams(window.location.search);
-
-        if (params.get("error")) {
-            setErrorMessage("Sign in failed. Try again.");
-        }
-    }, []);
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -105,6 +105,7 @@ function AuthForm({ mode }) {
      */
     const handleSubmit = async (event) => {
         event.preventDefault();
+        setIsUrlErrorHidden(true);
         setErrorMessage("");
         setInfoMessage("");
         setHasSubmitted(true);
@@ -159,6 +160,7 @@ function AuthForm({ mode }) {
     };
 
     const handleGoogle = async () => {
+        setIsUrlErrorHidden(true);
         setErrorMessage("");
 
         try {
@@ -230,9 +232,9 @@ function AuthForm({ mode }) {
                         />
                     )}
 
-                    {errorMessage && (
+                    {shownError && (
                         <p className="auth__message auth__message--error" role="alert">
-                            {errorMessage}
+                            {shownError}
                         </p>
                     )}
 
@@ -263,9 +265,5 @@ function AuthForm({ mode }) {
         </main>
     );
 }
-
-AuthForm.propTypes = {
-    mode: PropTypes.oneOf(["login", "signup"]).isRequired,
-};
 
 export default AuthForm;

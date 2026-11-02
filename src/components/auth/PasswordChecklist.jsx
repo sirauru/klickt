@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import "./PasswordChecklist.css";
 
 function PasswordChecklist({ checks }) {
@@ -25,12 +24,5 @@ function PasswordChecklist({ checks }) {
 
     return <ul className="checklist">{items}</ul>;
 }
-
-PasswordChecklist.propTypes = {
-    checks: PropTypes.shape({
-        length: PropTypes.bool.isRequired,
-        letterAndNumber: PropTypes.bool.isRequired,
-    }).isRequired,
-};
 
 export default PasswordChecklist;

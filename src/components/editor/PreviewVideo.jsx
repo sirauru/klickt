@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import PropTypes from "prop-types";
 import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
 import { toSafeUrl } from "@/lib/safeUrl";
@@ -86,12 +85,5 @@ function PreviewVideo({ title, details, url, isLive = false }) {
         </section>
     );
 }
-
-PreviewVideo.propTypes = {
-    title: PropTypes.string.isRequired,
-    details: PropTypes.string,
-    url: PropTypes.string,
-    isLive: PropTypes.bool,
-};
 
 export default PreviewVideo;

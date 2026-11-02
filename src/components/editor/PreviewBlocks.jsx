@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import PreviewFile from "./PreviewFile";
 import PreviewGhost from "./PreviewGhost";
 import PreviewWork from "./PreviewWork";
@@ -151,17 +150,5 @@ function PreviewBlocks({ blocks, isLive = false }) {
 
     return <>{sections}</>;
 }
-
-PreviewBlocks.propTypes = {
-    blocks: PropTypes.arrayOf(
-        PropTypes.shape({
-            id: PropTypes.string.isRequired,
-            type: PropTypes.string.isRequired,
-            title: PropTypes.string.isRequired,
-            content: PropTypes.string.isRequired,
-        })
-    ).isRequired,
-    isLive: PropTypes.bool,
-};
 
 export default PreviewBlocks;

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import Icon from "@/components/ui/Icon";
 
 const EDGE_TOLERANCE = 2;
@@ -84,9 +83,5 @@ function TemplatesTrack({ children }) {
         </>
     );
 }
-
-TemplatesTrack.propTypes = {
-    children: PropTypes.node.isRequired,
-};
 
 export default TemplatesTrack;

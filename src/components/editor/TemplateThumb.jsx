@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import { THEMES } from "@/data/siteData";
 import { getThemeStyle } from "@/lib/themeStyle";
 import "./ThemeScope.css";
@@ -94,12 +93,5 @@ function TemplateThumb({ template }) {
         </span>
     );
 }
-
-TemplateThumb.propTypes = {
-    template: PropTypes.shape({
-        themeKey: PropTypes.string.isRequired,
-        blocks: PropTypes.array.isRequired,
-    }).isRequired,
-};
 
 export default TemplateThumb;
