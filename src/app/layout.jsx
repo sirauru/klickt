@@ -18,13 +18,17 @@ const instrumentSerif = Instrument_Serif({
 export const metadata = {
     metadataBase: new URL(getSiteUrl()),
     title: "Klickt",
-    description: "Klickt is a link page builder for portfolios.",
+    description: "Klickt turns your projects, videos, socials, and files into one page with a single link.",
     openGraph: { siteName: "Klickt", type: "website" },
 };
 
 function RootLayout({ children }) {
     return (
-        <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
+        <html
+            lang="en"
+            data-scroll-behavior="smooth"
+            className={`${inter.variable} ${instrumentSerif.variable}`}
+        >
             <body>{children}</body>
         </html>
     );

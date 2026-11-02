@@ -81,7 +81,7 @@
 
 .template-card__name {
     display: block;
-    margin-top: 8px;
+    margin-top: 6px;
     padding: 0 4px;
     font-size: 13px;
     font-weight: 600;
@@ -89,7 +89,11 @@
 }
 
 .template-card__tagline {
-    display: block;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
     margin-top: 2px;
     padding: 0 4px 4px;
     color: #8a8a8e;

@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import PreviewFile from "./PreviewFile";
 import PreviewGhost from "./PreviewGhost";
 import PreviewWork from "./PreviewWork";
 import PreviewVideo from "./PreviewVideo";
@@ -123,6 +124,17 @@ function PreviewBlocks({ blocks, isLive = false }) {
                 return <PreviewList key={group.key} title={first.title} rows={parseListItems(first.content)} />;
             case "tags":
                 return <PreviewTags key={group.key} title={first.title} items={splitList(first.content)} />;
+            case "file":
+                return (
+                    <PreviewFile
+                        key={group.key}
+                        title={first.title}
+                        description={first.content}
+                        size={first.meta}
+                        filePath={first.filePath}
+                        isLive={isLive}
+                    />
+                );
             case "image":
                 return (
                     <PreviewImage

@@ -69,8 +69,39 @@ export const ICON_GROUPS = [
     { id: "general", label: "General" },
 ];
 
+/* Brands drawn with a gradient instead of one color. Stops run from bottom left to top right. */
+const GRADIENTS = {
+    instagram: [
+        ["0", "#FEDA75"],
+        ["0.25", "#FA7E1E"],
+        ["0.5", "#D62976"],
+        ["0.75", "#962FBF"],
+        ["1", "#4F5BD5"],
+    ],
+};
+
+/*
+ * DOCU: Pick the brand color of an icon
+ * Near black and near white brands return "", so the icon follows the text color of the page.
+ * That keeps them visible on both light and dark themes.
+ * @param {string} hex - Six digit hex without the #
+ * @returns {string} - Color such as "#0866FF", or "" for the text color
+ *
+ */
+const getBrandColor = (hex) => {
+    if (!hex) {
+        return "";
+    }
+
+    const [red, green, blue] = [0, 2, 4].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+    const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+
+    return luminance < 0.12 || luminance > 0.85 ? "" : `#${hex}`;
+};
+
 /* LinkedIn is not in simple-icons any more, so its mark is kept here. */
 const LINKEDIN_ICON = {
+    hex: "0A66C2",
     path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
 };
 
@@ -90,6 +121,8 @@ const brand = (key, label, group, icon, domains = []) => ({
     group,
     kind: "brand",
     path: icon.path,
+    color: getBrandColor(icon.hex),
+    gradient: GRADIENTS[key] || null,
     domains,
 });
 

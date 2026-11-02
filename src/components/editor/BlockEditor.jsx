@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import IconPicker from "./IconPicker";
+import FileField from "./FileField";
 import ImageField from "./ImageField";
 import LinksEditor from "./LinksEditor";
 import ListEditor from "./ListEditor";
@@ -167,6 +168,19 @@ function BlockEditor({ block, onUpdate }) {
         />
     ) : null;
 
+    const fileField = fields.file ? (
+        <FileField
+            label={fields.file}
+            hint={fields.fileHint}
+            filePath={block.filePath || ""}
+            size={block.meta || ""}
+            onChange={(path, size) => {
+                onUpdate(block.id, "filePath", path);
+                onUpdate(block.id, "meta", size);
+            }}
+        />
+    ) : null;
+
     let contentField = null;
 
     if (fields.editor === "links") {
@@ -196,6 +210,7 @@ function BlockEditor({ block, onUpdate }) {
                     {titleField}
                     {iconField}
                     {imageField}
+                    {fileField}
                     {!fields.urlFirst && !fields.urlLast && urlField}
                     {contentField}
                     {fields.meta && renderField("meta", fields.meta)}
@@ -215,6 +230,7 @@ BlockEditor.propTypes = {
         meta: PropTypes.string,
         url: PropTypes.string,
         imagePath: PropTypes.string,
+        filePath: PropTypes.string,
     }).isRequired,
     onUpdate: PropTypes.func.isRequired,
 };

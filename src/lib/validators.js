@@ -75,6 +75,10 @@ const RESERVED_USERNAMES = [
     "admin",
     "settings",
     "analytics",
+    "files",
+    "privacy",
+    "terms",
+    "support",
     "www",
 ];
 

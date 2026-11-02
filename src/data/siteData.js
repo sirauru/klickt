@@ -1,5 +1,7 @@
 export const SITE_NAME = "Klickt";
 export const SITE_DOMAIN = "klickt.go-live.me";
+export const SUPPORT_EMAIL = "jcsngcn@gmail.com";
+export const LEGAL_UPDATED = "November 1, 2026";
 
 export const NAV_ITEMS = [
     { key: "dashboard", enabled: true },
@@ -133,6 +135,7 @@ export const QUICK_ADD = [
     { label: "Image", icon: "image", type: "image" },
     { label: "List", icon: "list", type: "list" },
     { label: "Skills", icon: "tag", type: "tags" },
+    { label: "File", icon: "file-text", type: "file" },
 ];
 
 export const BLOCK_ICONS = {
@@ -144,6 +147,7 @@ export const BLOCK_ICONS = {
     text: "type",
     list: "list",
     tags: "tag",
+    file: "file-text",
 };
 
 export const BLOCK_LABELS = {
@@ -155,6 +159,7 @@ export const BLOCK_LABELS = {
     image: "Image",
     list: "List",
     tags: "Skills",
+    file: "File",
 };
 
 export const BLOCK_DEFAULTS = {
@@ -166,6 +171,7 @@ export const BLOCK_DEFAULTS = {
     image: { title: "", content: "", meta: "", url: "" },
     list: { title: "", content: "|", meta: "", url: "" },
     tags: { title: "", content: "", meta: "", url: "" },
+    file: { title: "Resume", content: "", meta: "", url: "" },
 };
 
 export const BLOCK_FIELDS = {
@@ -204,6 +210,13 @@ export const BLOCK_FIELDS = {
         titlePlaceholder: "Skills, Tools, Games...",
         content: "Items (comma separated)",
         long: true,
+    },
+    file: {
+        file: "PDF file",
+        fileHint: "PDF only, up to 5 MB. Anyone with the page link can open it, so remove private details first.",
+        title: "Title",
+        titlePlaceholder: "Resume",
+        content: "Description (optional)",
     },
 };
 

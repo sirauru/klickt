@@ -36,7 +36,8 @@ export async function generateMetadata({ params }) {
             title: `${name} · ${SITE_NAME}`,
             description,
             alternates: { canonical: `/${username}` },
-            openGraph: { title: name, description, type: "profile", url: `/${username}` },
+            openGraph: { title: name, description, type: "profile", url: `/${username}`, siteName: SITE_NAME },
+            twitter: { card: "summary_large_image", title: name, description },
         };
     } catch (error) {
         return { title: SITE_NAME };

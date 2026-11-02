@@ -43,6 +43,38 @@
     letter-spacing: -0.02em;
 }
 
+.auth__crumbs {
+    margin-bottom: 20px;
+}
+
+.auth__crumb-list {
+    display: flex;
+    align-items: center;
+    color: #8a8a8e;
+    font-size: 12px;
+}
+
+.auth__crumb-list li + li::before {
+    content: "/";
+    margin: 0 8px;
+    color: #c8c6c1;
+}
+
+.auth__crumb-list a {
+    transition: color 0.15s;
+}
+
+.auth__crumb-list a:hover {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.auth__crumb-list li[aria-current="page"] {
+    color: #111;
+    font-weight: 500;
+}
+
 .auth__title {
     font-size: 22px;
     font-weight: 600;
@@ -135,4 +167,17 @@
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+
+.auth__legal {
+    margin-top: 16px;
+    color: #8a8a8e;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.auth__legal a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

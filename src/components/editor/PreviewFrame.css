@@ -1,5 +1,8 @@
 .preview-frame {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
     max-width: 100%;
     overflow: hidden;
     transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -15,6 +18,7 @@
 
 .preview-frame--desktop {
     width: 760px;
+    min-height: 640px;
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
@@ -32,19 +36,26 @@
     transform: translateX(-50%);
 }
 
+.preview-frame__content {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+}
+
 .preview-frame__content--mobile {
     padding-top: 40px;
 }
 
 .preview-frame__body {
     display: flex;
+    flex: 1 1 0%;
     flex-direction: column;
     gap: 28px;
     padding: 28px 20px;
 }
 
 .preview-footer {
-    margin-top: 4px;
+    margin-top: auto;
     padding-top: 24px;
     border-top: 1px solid var(--t-border);
     text-align: center;

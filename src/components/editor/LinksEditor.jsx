@@ -75,15 +75,17 @@ function LinksEditor({ value, onChange }) {
                             value={row.url}
                             onChange={(event) => handleRowChange(index, "url", event.target.value)}
                         />
-                        <input
-                            type="text"
-                            className="links-editor__input links-editor__input--label"
-                            aria-label={`Link ${index + 1} label`}
-                            placeholder={guessLabel(row.url) || "Label (auto)"}
-                            maxLength={MAX_LABEL}
-                            value={row.label}
-                            onChange={(event) => handleRowChange(index, "label", event.target.value)}
-                        />
+                        {(row.url.trim() !== "" || row.label !== "") && (
+                            <input
+                                type="text"
+                                className="links-editor__input links-editor__input--label"
+                                aria-label={`Link ${index + 1} label`}
+                                placeholder={guessLabel(row.url) || "Label (auto)"}
+                                maxLength={MAX_LABEL}
+                                value={row.label}
+                                onChange={(event) => handleRowChange(index, "label", event.target.value)}
+                            />
+                        )}
                     </div>
 
                     <button

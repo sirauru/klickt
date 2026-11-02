@@ -29,7 +29,7 @@ function PreviewFrame({
         >
             {isMobile && <span className="preview-frame__notch"></span>}
 
-            <div className={isMobile ? "preview-frame__content--mobile" : ""}>
+            <div className={`preview-frame__content ${isMobile ? "preview-frame__content--mobile" : ""}`}>
                 <PreviewHero
                     displayName={displayName}
                     bio={bio}

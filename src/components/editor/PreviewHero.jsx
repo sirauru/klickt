@@ -24,7 +24,7 @@ function PreviewHero({ displayName, bio, status, location, avatarPath }) {
                 </div>
 
                 <div>
-                    <h1 className="preview-hero__name serif">{displayName || "Your name"}</h1>
+                    <h1 className="preview-hero__name">{displayName || "Your name"}</h1>
                     {bio && <p className="preview-hero__bio">{bio}</p>}
                 </div>
 

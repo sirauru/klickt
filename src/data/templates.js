@@ -29,6 +29,7 @@ const link = (title, url, icon, description) => ({
     meta: icon,
     url,
 });
+const file = (title, description) => ({ type: "file", title, content: description, meta: "", url: "" });
 
 export const TEMPLATES = [
     {
@@ -137,7 +138,7 @@ export const TEMPLATES = [
             ]),
             project("Capstone Project", "Laravel, MySQL", "2024"),
             project("Portfolio Website", "Next.js", "2025"),
-            link("Download resume", "https://example.com/resume.pdf", "file", "PDF, updated this month."),
+            file("Resume", "Download my resume as a PDF."),
             socials("Contact", [
                 ["LinkedIn", "linkedin"],
                 ["GitHub", "github"],

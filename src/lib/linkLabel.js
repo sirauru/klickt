@@ -38,6 +38,7 @@ const EMPTY_TITLES = {
     image: "New image",
     list: "New list",
     tags: "Skills",
+    file: "New file",
 };
 
 /*

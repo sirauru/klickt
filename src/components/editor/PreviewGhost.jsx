@@ -12,6 +12,7 @@ const HINTS = {
     image: "Upload an image to show it here",
     list: "Add rows to show them here",
     tags: "Add items to show them here",
+    file: "Upload a PDF to show it here",
 };
 
 /*

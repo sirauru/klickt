@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 const PROTECTED_PATHS = ["/dashboard"];
 const AUTH_PAGES = ["/login", "/signup"];
+const LANDING_PATH = "/";
 
 /*
  * DOCU: Check if a pathname is one of the listed paths or inside one
@@ -37,7 +38,7 @@ const redirectTo = (request, response, pathname) => {
 
 /*
  * DOCU: Refresh the auth session and guard the routes
- * Only /dashboard needs a session. Signed in users skip /login and /signup.
+ * Only /dashboard needs a session. Signed in users skip /, /login, and /signup.
  * Public pages pass through without a session check.
  * @param {NextRequest} request - Incoming request
  * @returns {Promise<NextResponse>} - Response with updated cookies
@@ -47,8 +48,9 @@ export async function updateSession(request) {
     const { pathname } = request.nextUrl;
     const isProtected = matchesPath(pathname, PROTECTED_PATHS);
     const isAuthPage = matchesPath(pathname, AUTH_PAGES);
+    const isLanding = pathname === LANDING_PATH;
 
-    if (!isProtected && !isAuthPage) {
+    if (!isProtected && !isAuthPage && !isLanding) {
         return NextResponse.next({ request });
     }
 
@@ -80,7 +82,7 @@ export async function updateSession(request) {
         return redirectTo(request, response, "/login");
     }
 
-    if (isSignedIn && isAuthPage) {
+    if (isSignedIn && (isAuthPage || isLanding)) {
         return redirectTo(request, response, "/dashboard");
     }
 

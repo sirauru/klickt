@@ -14,6 +14,7 @@ import "./AuthForm.css";
 
 const COPY = {
     login: {
+        crumb: "Log in",
         title: "Welcome back",
         subtitle: "Log in to edit your page.",
         submit: "Log in",
@@ -23,6 +24,7 @@ const COPY = {
         passwordAutoComplete: "current-password",
     },
     signup: {
+        crumb: "Sign up",
         title: "Create your page",
         subtitle: "Start with a free Klickt page.",
         submit: "Create account",
@@ -177,10 +179,19 @@ function AuthForm({ mode }) {
     return (
         <main className="auth">
             <section className="auth__card">
-                <div className="auth__brand">
+                <nav className="auth__crumbs" aria-label="Breadcrumb">
+                    <ol className="auth__crumb-list">
+                        <li>
+                            <Link href="/">Home</Link>
+                        </li>
+                        <li aria-current="page">{copy.crumb}</li>
+                    </ol>
+                </nav>
+
+                <Link href="/" className="auth__brand" aria-label={`${SITE_NAME} home`}>
                     <span className="auth__logo">K</span>
                     <span className="auth__name">{SITE_NAME}</span>
-                </div>
+                </Link>
 
                 <h1 className="auth__title">{copy.title}</h1>
                 <p className="auth__subtitle">{copy.subtitle}</p>
@@ -239,6 +250,11 @@ function AuthForm({ mode }) {
                 <p className="auth__divider">or</p>
 
                 <GoogleButton onClick={handleGoogle} />
+
+                <p className="auth__legal">
+                    Continuing means accepting the <Link href="/terms">Terms</Link> and the{" "}
+                    <Link href="/privacy">Privacy Policy</Link>.
+                </p>
 
                 <p className="auth__switch">
                     {copy.switchText} <Link href={copy.switchHref}>{copy.switchLabel}</Link>

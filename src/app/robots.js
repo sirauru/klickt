@@ -5,8 +5,9 @@ export default function robots() {
         rules: {
             userAgent: "*",
             allow: "/",
-            disallow: ["/dashboard", "/api/", "/auth/", "/login", "/signup"],
+            disallow: ["/dashboard", "/api/", "/auth/", "/files/", "/login", "/signup"],
         },
+        sitemap: `${getSiteUrl()}/sitemap.xml`,
         host: getSiteUrl(),
     };
 }

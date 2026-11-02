@@ -14,6 +14,7 @@ import { copyText } from "@/lib/clipboard";
 import { TEMPLATES } from "@/data/templates";
 import { buildTemplateBlocks, hasRealContent, isBlockEmpty } from "@/lib/blockState";
 import { getBlockTitle } from "@/lib/linkLabel";
+import { removeFile } from "@/lib/fileApi";
 import { removeImage } from "@/lib/imageApi";
 import { USERNAME_MAX_LENGTH, validateUsername } from "@/lib/validators";
 import "./EditorPage.css";
@@ -48,9 +49,10 @@ const buildSnapshot = ({
         username,
         themeKey,
         isPublished,
-        blocks: blocks.map(({ id, type, title, content, meta, url, imagePath, isSample }) => ({
+        blocks: blocks.map(({ id, type, title, content, meta, url, imagePath, filePath, isSample }) => ({
             isSample,
             imagePath,
+            filePath,
             id,
             type,
             title,
@@ -79,7 +81,9 @@ const getConfirmContent = (action, blocks) => {
     if (action.kind === "apply-template") {
         const template = TEMPLATES.find((item) => item.id === action.templateId);
         const count = blocks.filter((block) => !block.isSample && !isBlockEmpty(block)).length;
-        const imageNote = blocks.some((block) => block.imagePath) ? " Uploaded images in them are deleted too." : "";
+        const imageNote = blocks.some((block) => block.imagePath || block.filePath)
+            ? " Uploaded files in them are deleted too."
+            : "";
         const result =
             template.blocks.length === 0
                 ? "removes all your blocks"
@@ -108,7 +112,7 @@ const getConfirmContent = (action, blocks) => {
 
     const block = blocks.find((item) => item.id === action.id);
     const name = block ? getBlockTitle(block) : "This block";
-    const imageNote = block && block.imagePath ? " Its uploaded image will be deleted too." : "";
+    const imageNote = block && (block.imagePath || block.filePath) ? " Its uploaded file will be deleted too." : "";
 
     return {
         title: "Delete this block?",
@@ -358,7 +362,7 @@ function EditorPage() {
         const defaults = BLOCK_DEFAULTS[type] || BLOCK_DEFAULTS.text;
         const id = crypto.randomUUID();
 
-        setBlocks((current) => [...current, { id, type, imagePath: "", isSample: false, ...defaults }]);
+        setBlocks((current) => [...current, { id, type, imagePath: "", filePath: "", isSample: false, ...defaults }]);
         setSelectedBlockId(id);
         setToast(`${BLOCK_LABELS[type] || "Block"} block added`);
     };
@@ -368,6 +372,10 @@ function EditorPage() {
 
         if (removed && removed.imagePath) {
             removeImage(createClient(), removed.imagePath);
+        }
+
+        if (removed && removed.filePath) {
+            removeFile(createClient(), removed.filePath);
         }
 
         setBlocks((current) => current.filter((block) => block.id !== id));
@@ -503,6 +511,10 @@ function EditorPage() {
         blocks.forEach((block) => {
             if (block.imagePath) {
                 removeImage(createClient(), block.imagePath);
+            }
+
+            if (block.filePath) {
+                removeFile(createClient(), block.filePath);
             }
         });
 

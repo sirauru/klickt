@@ -1,0 +1,123 @@
+.landing-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid var(--border);
+    background-color: rgba(246, 245, 242, 0.88);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.landing-nav__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.landing-nav__brand,
+.landing-nav__actions {
+    min-height: 56px;
+}
+
+.landing-nav__actions {
+    order: 1;
+}
+
+.landing-nav__menu {
+    order: 2;
+    width: 100%;
+}
+
+.landing-nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.landing-nav__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: #000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.landing-nav__name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.landing-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.landing-nav__links::-webkit-scrollbar {
+    display: none;
+}
+
+.landing-nav__link {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    color: #6b6b6e;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.landing-nav__link:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.landing-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.landing-nav__login {
+    color: #6b6b6e;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+
+.landing-nav__login:hover {
+    color: #000;
+}
+
+.landing-nav__link {
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .landing-nav__brand,
+    .landing-nav__actions {
+        min-height: 60px;
+    }
+
+    .landing-nav__actions {
+        order: 0;
+    }
+
+    .landing-nav__menu {
+        order: 0;
+        width: auto;
+    }
+
+    .landing-nav__links {
+        padding-bottom: 0;
+    }
+}

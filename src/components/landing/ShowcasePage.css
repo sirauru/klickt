@@ -1,0 +1,12 @@
+.showcase {
+    width: 390px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.showcase__body {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px 20px;
+}

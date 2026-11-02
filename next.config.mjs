@@ -3,6 +3,14 @@ const nextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  async rewrites() {
+    return [
+      {
+        source: "/files/:path*",
+        destination: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/block-files/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,3 +1,4 @@
+import { getFileUrl } from "./fileUrl";
 import { getImageUrl } from "./imageUrl";
 import { parseLinks } from "./parseLinks";
 import { parseListItems } from "./parseList";
@@ -28,6 +29,8 @@ export function isBlockEmpty(block, isLive = false) {
             return splitList(block.content).length === 0;
         case "image":
             return !getImageUrl(block.imagePath);
+        case "file":
+            return !getFileUrl(block.filePath);
         case "text":
             return !block.content.trim();
         case "project":
@@ -58,6 +61,7 @@ export function hasRealContent(blocks) {
 export function buildTemplateBlocks(template) {
     return template.blocks.map((block) => ({
         imagePath: "",
+        filePath: "",
         ...block,
         id: crypto.randomUUID(),
         isSample: true,

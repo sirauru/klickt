@@ -2,7 +2,7 @@ import { toSafeUrl } from "@/lib/safeUrl";
 
 const MAX_USERNAME_ATTEMPTS = 5;
 const UNIQUE_VIOLATION = "23505";
-const BLOCK_COLUMNS = "id, type, title, content, meta, url, image_path, is_sample";
+const BLOCK_COLUMNS = "id, type, title, content, meta, url, image_path, file_path, is_sample";
 
 /*
  * DOCU: Build a starting username from an email address
@@ -24,7 +24,7 @@ const makeUsername = (email) => {
  *
  */
 const toBlocks = (rows) =>
-    rows.map(({ id, type, title, content, meta, url, image_path, is_sample }) => ({
+    rows.map(({ id, type, title, content, meta, url, image_path, file_path, is_sample }) => ({
         id,
         type,
         title,
@@ -32,6 +32,7 @@ const toBlocks = (rows) =>
         meta,
         url,
         imagePath: image_path,
+        filePath: file_path,
         isSample: is_sample,
     }));
 
@@ -52,6 +53,7 @@ const toRow = (block, userId, position) => ({
     meta: block.meta || "",
     url: toSafeUrl(block.url),
     image_path: block.imagePath || "",
+    file_path: block.filePath || "",
     is_sample: Boolean(block.isSample),
     position,
 });

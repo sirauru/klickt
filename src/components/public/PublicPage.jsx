@@ -28,7 +28,8 @@ function PublicPage({ page }) {
                     <PreviewBlocks blocks={page.blocks} isLive />
 
                     <footer className="public__footer">
-                        Made with <Link href="/signup">{SITE_NAME}</Link>
+                        Made with <Link href="/signup">{SITE_NAME}</Link> ·{" "}
+                        <Link href="/support#report">Report</Link>
                     </footer>
                 </div>
             </main>
