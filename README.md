@@ -8,8 +8,6 @@ Live: https://klickt.go-live.me
 
 ![Editor with live preview](docs/editor.png)
 
-![Published page](docs/published.png)
-
 ## What it is
 
 Pick a template, edit beside a live preview, and publish in one click. A page is a list of blocks, so it can be rearranged or trimmed at any time. Free to start.
