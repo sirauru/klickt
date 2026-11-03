@@ -18,7 +18,7 @@ const getDisplayName = (user) => {
     return fullName || user.email.split("@")[0];
 };
 
-function UserMenu({ pageHref, isPublished, onUnpublish }) {
+function UserMenu({ pageHref, isPublished, onUnpublish, onDeleteAccount }) {
     const router = useRouter();
     const menuRef = useRef(null);
     const [user, setUser] = useState(null);
@@ -133,6 +133,18 @@ function UserMenu({ pageHref, isPublished, onUnpublish }) {
 
                     <button type="button" className="user-menu__item" role="menuitem" onClick={handleSignOut}>
                         Log out
+                    </button>
+
+                    <button
+                        type="button"
+                        className="user-menu__item user-menu__item--danger"
+                        role="menuitem"
+                        onClick={() => {
+                            setIsOpen(false);
+                            onDeleteAccount();
+                        }}
+                    >
+                        Delete account
                     </button>
                 </div>
             )}

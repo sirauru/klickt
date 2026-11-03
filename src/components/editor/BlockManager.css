@@ -151,17 +151,6 @@
     color: #e5484d;
 }
 
-@media (min-width: 640px) {
-    .block-item__actions {
-        opacity: 0;
-    }
-
-    .block-item:hover .block-item__actions,
-    .block-item:focus-within .block-item__actions {
-        opacity: 1;
-    }
-}
-
 .block-item__grip {
     display: flex;
     align-items: center;

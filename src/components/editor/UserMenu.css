@@ -110,3 +110,14 @@
     font-size: 11px;
     font-weight: 400;
 }
+
+.user-menu__item--danger {
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    color: #e5484d;
+}
+
+.user-menu__item--danger:hover {
+    background-color: #ffe9e9;
+}

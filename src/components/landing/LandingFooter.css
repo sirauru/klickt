@@ -10,7 +10,7 @@
 .landing-footer__title {
     max-width: 14ch;
     font-size: clamp(44px, 9vw, 84px);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.03em;
 }

@@ -36,7 +36,7 @@
     display: flex;
     gap: 10px;
     margin: 0 -20px;
-    padding: 2px 20px 8px;
+    padding: 10px 20px 8px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-padding-left: 20px;
@@ -105,4 +105,32 @@
     margin-top: 2px;
     color: #8a8a8e;
     font-size: 11px;
+}
+
+.template-card {
+    position: relative;
+}
+
+.template-card--active,
+.template-card--active:hover {
+    border-color: #000;
+    background-color: #fbfbf9;
+    box-shadow: 0 0 0 1px #000;
+}
+
+.template-card__check {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #fff;
+    border-radius: 9999px;
+    background-color: #000;
+    color: #fff;
+    transform: translate(25%, -25%);
 }

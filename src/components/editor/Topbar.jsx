@@ -5,7 +5,7 @@ import "./Topbar.css";
 
 const CURRENT_VIEW = "dashboard";
 
-function Topbar({ isPublished, publishState, pageHref, onPublish, onCopyLink, onUnpublish }) {
+function Topbar({ isPublished, publishState, pageHref, onPublish, onCopyLink, onUnpublish, onDeleteAccount }) {
     const isPublishing = publishState === "publishing";
     const isCopied = publishState === "copied";
 
@@ -20,16 +20,22 @@ function Topbar({ isPublished, publishState, pageHref, onPublish, onCopyLink, on
     }
 
     const navButtons = NAV_ITEMS.map((item) => (
-        <button
+        <span
             key={item.key}
-            type="button"
-            disabled={!item.enabled}
-            className={`nav-button ${item.key === CURRENT_VIEW ? "nav-button--active" : ""}`}
-            aria-current={item.key === CURRENT_VIEW ? "page" : undefined}
-            title={item.enabled ? undefined : "Coming soon"}
+            className={`nav-item ${item.enabled ? "" : "nav-item--soon"}`}
+            data-tip={item.enabled ? undefined : "Not available yet"}
         >
-            {item.key}
-        </button>
+            <button
+                type="button"
+                disabled={!item.enabled}
+                className={`nav-button ${item.key === CURRENT_VIEW ? "nav-button--active" : ""}`}
+                aria-current={item.key === CURRENT_VIEW ? "page" : undefined}
+                aria-label={item.enabled ? undefined : `${item.key}, not available yet`}
+            >
+                {item.key}
+                {!item.enabled && <span className="nav-button__soon">Soon</span>}
+            </button>
+        </span>
     ));
 
     return (
@@ -62,7 +68,12 @@ function Topbar({ isPublished, publishState, pageHref, onPublish, onCopyLink, on
                         {publishLabel}
                     </button>
 
-                    <UserMenu pageHref={pageHref} isPublished={isPublished} onUnpublish={onUnpublish} />
+                    <UserMenu
+                        pageHref={pageHref}
+                        isPublished={isPublished}
+                        onUnpublish={onUnpublish}
+                        onDeleteAccount={onDeleteAccount}
+                    />
                 </div>
             </div>
         </header>

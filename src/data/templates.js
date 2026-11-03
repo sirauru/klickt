@@ -125,24 +125,27 @@ export const TEMPLATES = [
         blocks: [
             text(
                 "Summary",
-                "Computer science graduate with hands-on experience in web development and databases. Looking for a junior developer role where I can learn fast and contribute early."
+                "Dependable and quick to learn, with experience working in a team and dealing with people. Looking for a full-time role where I can grow and be useful from the first week."
             ),
-            tags("Skills", ["HTML and CSS", "JavaScript", "React", "PHP", "MySQL", "Git"]),
+            tags("Skills", ["Communication", "Teamwork", "Time management", "Problem solving", "MS Office", "Customer service"]),
             list("Experience", [
-                ["Junior Web Developer", "Company name · 2024 – Present"],
-                ["IT Intern", "Company name · 2023"],
+                ["Job title", "Company name · 2024 – Present"],
+                ["Previous job title", "Company name · 2022 – 2024"],
+                ["Internship or part-time", "Company name · 2021"],
             ]),
             list("Education", [
-                ["BS Computer Science", "University name · 2020 – 2024"],
-                ["High School Diploma", "School name · 2016 – 2020"],
+                ["Degree or course", "School name · 2018 – 2022"],
+                ["High School Diploma", "School name · 2014 – 2018"],
             ]),
-            project("Capstone Project", "Laravel, MySQL", "2024"),
-            project("Portfolio Website", "Next.js", "2025"),
+            list("Certificates", [
+                ["Certificate name", "Issuer · 2024"],
+                ["Training or seminar", "Issuer · 2023"],
+            ]),
             file("Resume", "Download my resume as a PDF."),
             socials("Contact", [
                 ["LinkedIn", "linkedin"],
-                ["GitHub", "github"],
                 ["Email", "mail"],
+                ["Phone", "phone"],
             ]),
         ],
     },

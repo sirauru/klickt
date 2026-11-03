@@ -174,3 +174,50 @@
     color: #c8c6c1;
     cursor: not-allowed;
 }
+
+.nav-item {
+    position: relative;
+    display: inline-flex;
+}
+
+.nav-button__soon {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: #f6f5f2;
+    color: #8a8a8e;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Instant tooltip. The wrapper takes the hover, since a disabled button may not. */
+.nav-item--soon {
+    cursor: not-allowed;
+}
+
+.nav-item--soon::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 50;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: #000;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -2px);
+    transition: opacity 0.08s, transform 0.08s;
+}
+
+.nav-item--soon:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

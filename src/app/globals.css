@@ -102,6 +102,7 @@ img {
 
 .serif {
     font-family: var(--font-serif), ui-serif, Georgia, serif;
+    font-weight: 700;
     letter-spacing: -0.02em;
 }
 

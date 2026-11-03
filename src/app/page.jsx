@@ -4,16 +4,18 @@ import BlocksSection from "@/components/landing/BlocksSection";
 import TemplatesSection from "@/components/landing/TemplatesSection";
 import StepsSection from "@/components/landing/StepsSection";
 import DetailsSection from "@/components/landing/DetailsSection";
+import FaqSection from "@/components/landing/FaqSection";
 import LandingFooter from "@/components/landing/LandingFooter";
 import JsonLd from "@/components/seo/JsonLd";
+import { FAQS } from "@/data/landingData";
 import { getSiteUrl } from "@/lib/getSiteUrl";
 import "@/components/landing/Landing.css";
 
 const DESCRIPTION =
-    "Klickt turns projects, videos, and socials into one page. Pick a template, edit beside a live preview, and publish in one click.";
+    "Klickt turns projects, videos, and socials into one mini website. Pick a template, edit beside a live preview, and publish in one click.";
 
 export const metadata = {
-    title: { absolute: "Klickt · Link in bio page builder for projects, videos, and socials" },
+    title: { absolute: "Klickt · Mini website builder, link in bio for projects, videos, and socials" },
     description: DESCRIPTION,
     alternates: { canonical: "/" },
     openGraph: {
@@ -44,6 +46,17 @@ function Page() {
                     ],
                 }}
             />
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    mainEntity: FAQS.map((faq) => ({
+                        "@type": "Question",
+                        name: faq.question,
+                        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                    })),
+                }}
+            />
             <LandingNav />
 
             <main>
@@ -52,6 +65,7 @@ function Page() {
                 <TemplatesSection />
                 <StepsSection />
                 <DetailsSection />
+                <FaqSection />
             </main>
 
             <LandingFooter />

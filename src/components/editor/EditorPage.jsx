@@ -14,6 +14,7 @@ import { copyText } from "@/lib/clipboard";
 import { TEMPLATES } from "@/data/templates";
 import { buildTemplateBlocks, hasRealContent, isBlockEmpty } from "@/lib/blockState";
 import { getBlockTitle } from "@/lib/linkLabel";
+import { deleteAccount } from "@/lib/accountApi";
 import { removeFile } from "@/lib/fileApi";
 import { removeImage } from "@/lib/imageApi";
 import { USERNAME_MAX_LENGTH, validateUsername } from "@/lib/validators";
@@ -78,6 +79,15 @@ const getConfirmContent = (action, blocks) => {
         };
     }
 
+    if (action.kind === "delete-account") {
+        return {
+            title: "Delete your account?",
+            message:
+                "The account, the page, and every uploaded file are deleted for good. The page link stops working right away. This cannot be undone.",
+            confirmLabel: "Delete account",
+        };
+    }
+
     if (action.kind === "apply-template") {
         const template = TEMPLATES.find((item) => item.id === action.templateId);
         const count = blocks.filter((block) => !block.isSample && !isBlockEmpty(block)).length;
@@ -100,13 +110,16 @@ const getConfirmContent = (action, blocks) => {
         const samples = blocks.filter((block) => block.isSample);
         const names = samples.slice(0, 4).map((block) => getBlockTitle(block));
         const more = samples.length - names.length;
-        const list = `${names.join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
+        const moreText = more > 0 ? `${more} more` : "";
 
         return {
-            title: "Publish with sample blocks?",
-            message: `${list} still ${samples.length === 1 ? "has" : "have"} sample content. Sample blocks stay hidden on your live page until you edit them.`,
-            confirmLabel: "Publish",
+            title: "Wait. This page is not ready.",
+            names,
+            moreText,
+            message: `still ${samples.length === 1 ? "has" : "have"} sample content. Sample blocks stay hidden on the live page, so visitors will see a page with missing sections, or an empty one.`,
+            confirmLabel: "Publish anyway",
             cancelLabel: "Keep editing",
+            isWarning: true,
         };
     }
 
@@ -144,6 +157,7 @@ function EditorPage() {
     const [isPublished, setIsPublished] = useState(false);
     const [toast, setToast] = useState(null);
     const [confirmAction, setConfirmAction] = useState(null);
+    const [templateId, setTemplateId] = useState("");
 
     const loadStartedRef = useRef(false);
     const lastSavedRef = useRef("");
@@ -321,6 +335,30 @@ function EditorPage() {
     const handleUnpublish = () => {
         setIsPublished(false);
         setToast("Unpublished. The page is private again.");
+    };
+
+    /*
+     * DOCU: Delete the account, then sign out and go to the landing page
+     * Auto-save is stopped first, so no save runs against a deleted profile.
+     *
+     */
+    const handleDeleteAccount = async () => {
+        setLoadStatus("deleting");
+        setToast("Deleting account...");
+
+        try {
+            await saveChainRef.current;
+
+            const supabase = createClient();
+
+            await deleteAccount(supabase, userId);
+            await supabase.auth.signOut();
+            router.push("/");
+            router.refresh();
+        } catch (error) {
+            setLoadStatus("ready");
+            setToast("Could not delete the account. Try again.");
+        }
     };
 
     const handleDeviceChange = (nextDevice) => {
@@ -520,6 +558,7 @@ function EditorPage() {
 
         setBlocks(buildTemplateBlocks(template));
         setThemeKey(template.themeKey);
+        setTemplateId(templateId);
         setSelectedBlockId(null);
         setToast(`${template.name} template applied`);
     };
@@ -562,6 +601,10 @@ function EditorPage() {
         setConfirmAction({ kind: "unpublish" });
     };
 
+    const handleRequestDeleteAccount = () => {
+        setConfirmAction({ kind: "delete-account" });
+    };
+
     const handleCancelConfirm = () => {
         setConfirmAction(null);
     };
@@ -583,6 +626,8 @@ function EditorPage() {
             applyTemplate(action.templateId);
         } else if (action.kind === "publish-sample") {
             handlePublish();
+        } else if (action.kind === "delete-account") {
+            handleDeleteAccount();
         }
     };
 
@@ -617,6 +662,7 @@ function EditorPage() {
                 onPublish={handleRequestPublish}
                 onCopyLink={handleCopyLink}
                 onUnpublish={handleRequestUnpublish}
+                onDeleteAccount={handleRequestDeleteAccount}
             />
 
             <div className="editor__body">
@@ -636,6 +682,7 @@ function EditorPage() {
                     themeKey={themeKey}
                     onThemeChange={handleThemeChange}
                     onSelectTemplate={handleSelectTemplate}
+                    activeTemplateId={templateId}
                     blocks={blocks}
                     selectedBlockId={selectedBlockId}
                     onAddBlock={handleAddBlock}
@@ -670,7 +717,7 @@ function EditorPage() {
             {confirmAction && (
                 <ConfirmDialog
                     {...getConfirmContent(confirmAction, blocks)}
-                    isDanger={["delete-block", "apply-template"].includes(confirmAction.kind)}
+                    isDanger={["delete-block", "apply-template", "delete-account"].includes(confirmAction.kind)}
                     onConfirm={handleConfirm}
                     onCancel={handleCancelConfirm}
                 />

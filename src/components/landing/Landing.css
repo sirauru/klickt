@@ -26,8 +26,8 @@
 .landing-title {
     margin-top: 12px;
     font-size: clamp(34px, 5vw, 54px);
-    font-weight: 400;
-    line-height: 1.02;
+    font-weight: 700;
+    line-height: 1.05;
 }
 
 .landing-lead {

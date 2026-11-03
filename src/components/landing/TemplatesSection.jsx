@@ -30,7 +30,7 @@ function TemplatesSection() {
         <section id="templates" className="landing-section templates">
             <div className="landing__container">
                 <p className="landing-eyebrow">Templates</p>
-                <h2 className="landing-title serif">Start from a page, not a blank one.</h2>
+                <h2 className="landing-title serif">Pick one. Swap the text. Done.</h2>
                 <p className="landing-lead">
                     Each template is a real Klickt page with its own theme. Swap the text, drop what is not needed, add
                     what is.

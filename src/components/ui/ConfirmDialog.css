@@ -76,3 +76,32 @@ body:has(dialog.confirm[open]) {
 .confirm__button--danger:hover {
     background-color: #d13a3f;
 }
+
+.confirm--warning {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.confirm--warning .confirm__title {
+    color: inherit;
+}
+
+.confirm--warning .confirm__message {
+    color: #3d3d40;
+}
+
+.confirm__button--warning,
+.confirm__button--warning:hover {
+    border-color: #e5484d;
+    background-color: #e5484d;
+    color: #fff;
+}
+
+.confirm__button--warning:hover {
+    background-color: #d13a3f;
+}
+
+.confirm__chip {
+    color: #e5484d;
+    font-weight: 700;
+    text-transform: uppercase;
+}

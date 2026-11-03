@@ -1,4 +1,5 @@
 .sidebar {
+    position: relative;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -48,10 +49,92 @@
     font-size: 11px;
 }
 
+.sidebar__resizer {
+    display: none;
+}
+
 @media (min-width: 1024px) {
     .sidebar {
-        width: 360px;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .sidebar__scroll {
+        flex: 1 1 0%;
+        min-height: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .sidebar {
+        width: var(--sidebar-width, 360px);
+        max-width: 50vw;
         border-bottom-width: 0;
         border-right: 1px solid var(--border);
+    }
+}
+
+@media (min-width: 1024px) {
+    .sidebar__resizer {
+        position: absolute;
+        top: 0;
+        right: -4px;
+        bottom: 0;
+        z-index: 5;
+        display: block;
+        width: 8px;
+        cursor: col-resize;
+        touch-action: none;
+    }
+
+    .sidebar__resizer::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 3px;
+        width: 2px;
+        background-color: transparent;
+        transition: background-color 0.15s;
+    }
+
+    .sidebar__resizer:hover::after,
+    .sidebar__resizer:focus-visible::after,
+    .sidebar--resizing .sidebar__resizer::after {
+        background-color: #000;
+    }
+
+    .sidebar__grip {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 9999px;
+        background-color: #fff;
+        color: #6b6b6e;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        transform: translate(-50%, -50%);
+        transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .sidebar__resizer:hover .sidebar__grip,
+    .sidebar__resizer:focus-visible .sidebar__grip,
+    .sidebar--resizing .sidebar__grip {
+        border-color: #000;
+        background-color: #000;
+        color: #fff;
+    }
+
+    .sidebar__resizer:focus-visible {
+        outline: none;
+    }
+
+    .sidebar--resizing {
+        user-select: none;
     }
 }

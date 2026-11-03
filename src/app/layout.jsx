@@ -1,4 +1,4 @@
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { getSiteUrl } from "@/lib/getSiteUrl";
 
@@ -8,9 +8,9 @@ const inter = Inter({
     display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const headingFont = Plus_Jakarta_Sans({
     subsets: ["latin"],
-    weight: "400",
+    weight: ["700", "800"],
     variable: "--font-serif",
     display: "swap",
 });
@@ -28,7 +28,7 @@ function RootLayout({ children }) {
         <html
             lang="en"
             data-scroll-behavior="smooth"
-            className={`${inter.variable} ${instrumentSerif.variable}`}
+            className={`${inter.variable} ${headingFont.variable}`}
         >
             <body>{children}</body>
         </html>

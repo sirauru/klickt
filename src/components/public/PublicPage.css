@@ -3,20 +3,25 @@
 }
 
 .public__main {
+    display: flex;
+    flex-direction: column;
     width: 100%;
     max-width: 520px;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
 }
 
 .public__body {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 28px;
     padding: 28px 20px 40px;
 }
 
 .public__footer {
-    margin-top: 4px;
+    margin-top: auto;
     padding-top: 24px;
     border-top: 1px solid var(--t-border);
     font-size: 11px;

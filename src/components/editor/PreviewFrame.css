@@ -18,6 +18,7 @@
 
 .preview-frame--desktop {
     width: 760px;
+    max-width: none;
     min-height: 640px;
     border: 1px solid var(--border);
     border-radius: 16px;

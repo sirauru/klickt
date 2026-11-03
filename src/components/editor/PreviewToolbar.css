@@ -139,3 +139,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+@media (min-width: 1024px) {
+    .preview-toolbar {
+        top: 0;
+    }
+}

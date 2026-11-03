@@ -10,12 +10,12 @@ function LandingHero() {
             <div className="landing__container landing-hero__grid">
                 <div className="landing-hero__copy">
                     <h1 className="landing-hero__title serif">
-                        One link for <span className="landing-mark">everything</span> you build.
+                        A mini website for <span className="landing-mark">everything</span> you build.
                     </h1>
 
                     <p className="landing-hero__text">
-                        Klickt turns projects, videos, and socials into a single page. Pick a template, edit beside a
-                        live preview, publish in one click.
+                        Klickt turns projects, videos, and socials into one mini website. Pick a template, edit
+                        beside a live preview, publish in one click.
                     </p>
 
                     <div className="landing-hero__actions">

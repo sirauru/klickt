@@ -3,7 +3,7 @@ import "./ConfirmDialog.css";
 
 /*
  * DOCU: Modal that asks the user to confirm an action
- * Mount it to open it and unmount it to close it. Esc and a click outside cancel.
+ * Mount it to open it and unmount it to close it. Esc cancels.
  * Focus starts on the cancel button, so pressing Enter by accident never confirms.
  * @param {string} title - Question shown as the heading
  * @param {string} message - Details shown under the heading
@@ -20,6 +20,9 @@ function ConfirmDialog({
     confirmLabel,
     cancelLabel = "Cancel",
     isDanger = false,
+    isWarning = false,
+    names = [],
+    moreText = "",
     onConfirm,
     onCancel,
 }) {
@@ -44,26 +47,31 @@ function ConfirmDialog({
         onCancel();
     };
 
-    const handleBackdropClick = (event) => {
-        if (event.target === dialogRef.current) {
-            onCancel();
-        }
-    };
-
     return (
         <dialog
             ref={dialogRef}
-            className="confirm"
+            className={`confirm ${isWarning ? "confirm--warning" : ""}`}
             aria-labelledby="confirm-title"
             aria-describedby="confirm-message"
             onCancel={handleCancelEvent}
-            onClick={handleBackdropClick}
         >
             <div className="confirm__box">
                 <h2 id="confirm-title" className="confirm__title">
                     {title}
                 </h2>
                 <p id="confirm-message" className="confirm__message">
+                    {names.map((name, index) => (
+                        <span key={`${name}-${index}`}>
+                            <span className="confirm__chip">{name}</span>
+                            {index < names.length - 1 && ", "}
+                        </span>
+                    ))}
+                    {moreText && (
+                        <>
+                            {" and "}
+                            <span className="confirm__chip">{moreText}</span>
+                        </>
+                    )}{" "}
                     {message}
                 </p>
 
@@ -73,7 +81,7 @@ function ConfirmDialog({
                     </button>
                     <button
                         type="button"
-                        className={`confirm__button confirm__button--primary ${isDanger ? "confirm__button--danger" : ""}`}
+                        className={`confirm__button confirm__button--primary ${isDanger ? "confirm__button--danger" : ""} ${isWarning ? "confirm__button--warning" : ""}`}
                         onClick={onConfirm}
                     >
                         {confirmLabel}

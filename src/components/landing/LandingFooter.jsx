@@ -8,7 +8,7 @@ function LandingFooter() {
             <div className="landing__container">
                 <div className="landing-footer__cta">
                     <h2 className="landing-footer__title serif">
-                        Build the page. <span className="landing-footer__accent">Share the link.</span>
+                        Build a mini website. <span className="landing-footer__accent">Share the link.</span>
                     </h2>
 
                     <Link href="/signup" className="landing-footer__button">

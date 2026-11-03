@@ -12,7 +12,7 @@ const EDGE_TOLERANCE = 2;
  * @param {Function} onSelect - Called with the template id when a card is clicked
  *
  */
-function TemplatePicker({ onSelect }) {
+function TemplatePicker({ onSelect, activeId }) {
     const trackRef = useRef(null);
     const [edge, setEdge] = useState({ atStart: true, atEnd: false });
 
@@ -53,10 +53,16 @@ function TemplatePicker({ onSelect }) {
         <li key={template.id} className="template-picker__item">
             <button
                 type="button"
-                className="template-card"
+                className={`template-card ${template.id === activeId ? "template-card--active" : ""}`}
                 aria-label={`Use the ${template.name} template`}
+                aria-pressed={template.id === activeId}
                 onClick={() => onSelect(template.id)}
             >
+                {template.id === activeId && (
+                    <span className="template-card__check">
+                        <Icon name="check" size={10} strokeWidth={3} />
+                    </span>
+                )}
                 <TemplateThumb template={template} />
                 <span className="template-card__name">{template.name}</span>
                 <span className="template-card__tagline">{template.tagline}</span>

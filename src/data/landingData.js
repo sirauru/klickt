@@ -2,6 +2,7 @@ export const NAV_LINKS = [
     { label: "Blocks", href: "#blocks" },
     { label: "Templates", href: "#templates" },
     { label: "How it works", href: "#how" },
+    { label: "FAQ", href: "#faq" },
 ];
 
 export const SHOWCASE_PROFILES = {
@@ -25,7 +26,7 @@ export const SHOWCASE_PROFILES = {
     },
     resume: {
         displayName: "Paolo Santos",
-        bio: "Computer science graduate looking for a junior developer role.",
+        bio: "Fresh graduate looking for a full-time role. Quick learner, good with people.",
         status: "Available now",
         location: "La Union · GMT+8",
     },
@@ -128,5 +129,36 @@ export const DETAILS = [
     {
         title: "Unpublish anytime",
         text: "The page turns into Page not found. Content stays saved for the next publish.",
+    },
+];
+
+export const FAQS = [
+    {
+        question: "Is Klickt free?",
+        answer: "Free to start. Creating and publishing a page costs nothing right now.",
+    },
+    {
+        question: "Is coding needed?",
+        answer: "No. Pick a template, swap the text, add blocks, and publish. Everything is done in the editor.",
+    },
+    {
+        question: "Can a custom domain be used?",
+        answer: "Not yet. Every page lives at klickt.go-live.me/yourname.",
+    },
+    {
+        question: "What happens after unpublishing?",
+        answer: "The page turns into Page not found. The content stays saved, so publishing again brings it back.",
+    },
+    {
+        question: "Who can open an uploaded PDF?",
+        answer: "Anyone with the link. PDFs are public, so remove private details like a home address or phone number before uploading.",
+    },
+    {
+        question: "Does the editor work on a phone?",
+        answer: "Yes. On a phone the editor stacks above the preview. The resizable sidebar is for larger screens only.",
+    },
+    {
+        question: "How is an account deleted?",
+        answer: "Send an email from the account address, as written on the Support page. The account, page, and uploaded files are deleted on request.",
     },
 ];

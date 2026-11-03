@@ -17,8 +17,17 @@
 }
 
 @media (min-width: 1024px) {
+    .editor {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
     .editor__body {
         flex-direction: row;
+        min-height: 0;
+        overflow: hidden;
     }
 }
 
