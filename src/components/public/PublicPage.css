@@ -48,3 +48,23 @@
         padding: 28px 28px 48px;
     }
 }
+
+@media (min-width: 768px) {
+    .public__main {
+        max-width: 760px;
+    }
+
+    .public__body {
+        padding: 36px 40px 56px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .public__main {
+        max-width: 880px;
+    }
+
+    .public__body {
+        padding: 40px 56px 64px;
+    }
+}

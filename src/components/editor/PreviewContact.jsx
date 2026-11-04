@@ -1,10 +1,10 @@
 import ActionTarget from "./ActionTarget";
 import Icon from "@/components/ui/Icon";
-import { toSafeUrl } from "@/lib/safeUrl";
+import { toContactUrl } from "@/lib/safeUrl";
 import "./PreviewContact.css";
 
 function PreviewContact({ contact, isLive = false }) {
-    const href = toSafeUrl(contact);
+    const href = toContactUrl(contact);
 
     if (!href) {
         return null;

@@ -26,3 +26,37 @@ export function toSafeUrl(value) {
         return "";
     }
 }
+
+const CONTACT_EMAIL = /^[^\s@/:]+@[^\s@/:]+\.[a-z]{2,}$/i;
+const CONTACT_HOST = /^([a-z0-9-]+\.)+[a-z]{2,}$/i;
+
+/*
+ * DOCU: Turn the Get in touch text into a link, only when it is a real contact
+ * Accepts an email or a link with a real domain. Anything else returns "".
+ * @param {string} value - Raw contact text
+ * @returns {string} - mailto or https link, or "" when the text is not a real contact
+ *
+ */
+export function toContactUrl(value) {
+    const raw = (value || "").trim();
+
+    if (!raw) {
+        return "";
+    }
+
+    if (CONTACT_EMAIL.test(raw)) {
+        return `mailto:${raw}`;
+    }
+
+    const safe = toSafeUrl(raw);
+
+    if (!safe || safe.startsWith("mailto:")) {
+        return "";
+    }
+
+    try {
+        return CONTACT_HOST.test(new URL(safe).hostname) ? safe : "";
+    } catch (error) {
+        return "";
+    }
+}

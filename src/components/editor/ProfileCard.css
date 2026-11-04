@@ -126,3 +126,12 @@
     color: #8a8a8e;
     font-size: 11px;
 }
+
+.profile-card__input--error,
+.profile-card__input--error:focus {
+    border-color: #e5484d;
+}
+
+.profile-card__error--field {
+    margin-top: 4px;
+}

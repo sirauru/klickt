@@ -132,10 +132,14 @@ function BlockManager({ blocks, selectedBlockId, onAdd, onRemove, onToggleSelect
         event.preventDefault();
 
         const rowRect = event.currentTarget.closest("[data-block-id]").getBoundingClientRect();
-        const slots = blocks.map((block) => {
+        const itemRect = itemRefs.current.get(id).getBoundingClientRect();
+        const collapsed = itemRect.height - rowRect.height;
+        const slots = blocks.map((block, position) => {
             const rect = itemRefs.current.get(block.id).getBoundingClientRect();
+            const shift = position > index ? collapsed : 0;
+            const height = position === index ? rowRect.height : rect.height;
 
-            return { top: rect.top, bottom: rect.bottom };
+            return { top: rect.top - shift, bottom: rect.top - shift + height };
         });
         const startY = event.clientY;
         let current = index;

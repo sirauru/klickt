@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AvatarPicker from "./AvatarPicker";
+import { toContactUrl } from "@/lib/safeUrl";
 import "./ProfileCard.css";
 
 function ProfileCard({
@@ -17,6 +18,8 @@ function ProfileCard({
     onContactChange,
 }) {
     const [avatarError, setAvatarError] = useState("");
+    const contactError =
+        contact.trim() !== "" && !toContactUrl(contact) ? "Enter a valid email or link, like you@mail.com or yourwebsite.com." : "";
 
     return (
         <section>
@@ -81,13 +84,21 @@ function ProfileCard({
                         type="text"
                         maxLength={200}
                         placeholder="Email or booking link"
-                        className="profile-card__input profile-card__input--small"
+                        className={`profile-card__input profile-card__input--small ${contactError ? "profile-card__input--error" : ""}`}
+                        aria-invalid={Boolean(contactError)}
+                        aria-describedby={contactError ? "contact-error" : undefined}
                         value={contact}
                         onChange={(event) => onContactChange(event.target.value)}
                     />
-                    <p className="profile-card__hint">
-                        Shows a &quot;Get in touch&quot; button. Leave empty to hide it.
-                    </p>
+                    {contactError ? (
+                        <p id="contact-error" className="profile-card__error profile-card__error--field" role="alert">
+                            {contactError}
+                        </p>
+                    ) : (
+                        <p className="profile-card__hint">
+                            Shows a &quot;Get in touch&quot; button. Leave empty to hide it.
+                        </p>
+                    )}
                 </div>
 
                 <div className="profile-card__split">
