@@ -37,10 +37,12 @@ const buildSnapshot = ({
     avatarPath,
     username,
     themeKey,
+    templateId,
     isPublished,
     blocks,
 }) =>
     JSON.stringify({
+        templateId,
         contact,
         avatarPath,
         displayName,
@@ -85,6 +87,17 @@ const getConfirmContent = (action, blocks) => {
             message:
                 "The account, the page, and every uploaded file are deleted for good. The page link stops working right away. This cannot be undone.",
             confirmLabel: "Delete account",
+        };
+    }
+
+    if (action.kind === "apply-template" && action.isCurrent) {
+        const template = TEMPLATES.find((item) => item.id === action.templateId);
+
+        return {
+            title: `Reset the ${template.name} template?`,
+            message:
+                "This is the template already in use. Continuing replaces the edited blocks with the original sample blocks and resets the theme. This cannot be undone.",
+            confirmLabel: "Reset template",
         };
     }
 
@@ -158,6 +171,7 @@ function EditorPage() {
     const [toast, setToast] = useState(null);
     const [confirmAction, setConfirmAction] = useState(null);
     const [templateId, setTemplateId] = useState("");
+    const activeTemplateId = templateId;
 
     const loadStartedRef = useRef(false);
     const lastSavedRef = useRef("");
@@ -204,6 +218,7 @@ function EditorPage() {
                 setContact(page.contact);
                 setUsername(page.username);
                 setThemeKey(page.themeKey);
+                setTemplateId(page.templateId || "");
                 setIsPublished(page.isPublished);
                 setBlocks(page.blocks);
 
@@ -232,6 +247,7 @@ function EditorPage() {
             avatarPath,
             username,
             themeKey,
+            templateId,
             isPublished,
             blocks,
         };
@@ -284,6 +300,7 @@ function EditorPage() {
         avatarPath,
         username,
         themeKey,
+        templateId,
         isPublished,
         blocks,
         loadStatus,
@@ -501,6 +518,7 @@ function EditorPage() {
             avatarPath,
             username,
             themeKey,
+            templateId,
             isPublished: true,
             blocks,
         };
@@ -570,7 +588,7 @@ function EditorPage() {
      */
     const handleSelectTemplate = (templateId) => {
         if (hasRealContent(blocks)) {
-            setConfirmAction({ kind: "apply-template", templateId });
+            setConfirmAction({ kind: "apply-template", templateId, isCurrent: templateId === activeTemplateId });
             return;
         }
 

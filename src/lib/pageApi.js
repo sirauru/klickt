@@ -69,7 +69,7 @@ const toRow = (block, userId, position) => ({
 export async function loadPage(supabase, userId) {
     const { data: profile, error } = await supabase
         .from("profiles")
-        .select("username, display_name, bio, status, location, contact, avatar_path, theme, is_published")
+        .select("username, display_name, bio, status, location, contact, avatar_path, theme, template, is_published")
         .eq("id", userId)
         .maybeSingle();
 
@@ -100,6 +100,7 @@ export async function loadPage(supabase, userId) {
         avatarPath: profile.avatar_path,
         username: profile.username,
         themeKey: profile.theme,
+        templateId: profile.template,
         isPublished: profile.is_published,
         blocks: toBlocks(rows),
     };
@@ -208,6 +209,7 @@ export async function createDefaultPage(supabase, user) {
         avatarPath: "",
         username,
         themeKey: "minimal",
+        templateId: "",
         isPublished: false,
         blocks: [],
     };
@@ -235,6 +237,7 @@ export async function savePage(supabase, userId, page, fallbackUsername) {
         avatar_path: page.avatarPath || "",
         contact: page.contact || "",
         theme: page.themeKey,
+        template: page.templateId || "",
         is_published: page.isPublished,
     };
 

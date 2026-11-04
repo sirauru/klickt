@@ -83,6 +83,5 @@ Next.js, React, Supabase, and Vercel.
 
 - Analytics for link clicks and page views
 - Password reset
-- Remember the chosen template
 - Custom domain
 - QR code for the page link
