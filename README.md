@@ -1,8 +1,8 @@
 # Klickt
 
-One link for everything you build. Klickt is a link in bio and mini website builder. Projects, videos, socials, and files go into a single page, with its own link at `klickt.go-live.me/yourname`.
+One link for everything you build. Klickt is a link in bio website builder. Projects, videos, socials, and files go into a single page, with its own link at `klickt.go-live.me/yourname`.
 
-Live: https://klickt.go-live.me
+Check it out [here](https://klickt.go-live.me)
 
 ![Landing page](docs/landing.png)
 
@@ -78,10 +78,3 @@ Up to 30 blocks per page.
 ## Built with
 
 Next.js, React, Supabase, and Vercel.
-
-## Roadmap
-
-- Analytics for link clicks and page views
-- Password reset
-- Custom domain
-- QR code for the page link

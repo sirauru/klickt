@@ -72,6 +72,34 @@
     font-size: 13px;
 }
 
+.landing-footer__other {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.landing-footer__other-label {
+    color: rgba(245, 245, 245, 0.6);
+    font-size: 13px;
+}
+
+.landing-footer__other-links {
+    display: flex;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.landing-footer__other-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
 .landing-footer__links a {
     color: rgba(245, 245, 245, 0.6);
     transition: color 0.15s;

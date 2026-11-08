@@ -1,8 +1,13 @@
 import Link from "next/link";
-import { SITE_DOMAIN, SITE_NAME } from "@/data/siteData";
+import { SITE_DOMAIN } from "@/data/siteData";
 import "./LandingFooter.css";
 
 function LandingFooter() {
+    const usefulLinks = [
+        { label: "Certify", href: "https://certify-free-online.vercel.app/" },
+        { label: "Debounce", href: "https://debounce-jcs.vercel.app/" },
+    ];
+
     return (
         <footer className="landing-footer">
             <div className="landing__container">
@@ -19,10 +24,37 @@ function LandingFooter() {
                 </div>
 
                 <div className="landing-footer__bar">
-                    <p className="landing-footer__brand">{SITE_NAME}</p>
+                    <p className="landing-footer__brand">© 2026 JCS</p>
 
                     <nav aria-label="Account">
                         <ul className="landing-footer__links">
+                            <li className="landing-footer__other">
+                                <span className="landing-footer__other-label">Other useful links:</span>
+                                <ul className="landing-footer__other-links">
+                                    {usefulLinks.map(({ label, href }) => (
+                                        <li key={href}>
+                                            <a href={href} target="_blank" rel="noopener noreferrer">
+                                                {label}
+                                                <svg
+                                                    width="9"
+                                                    height="9"
+                                                    viewBox="0 0 10 10"
+                                                    fill="none"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path
+                                                        d="M3 1.5H8.5V7M8.5 1.5L1.5 8.5"
+                                                        stroke="currentColor"
+                                                        strokeWidth="1.25"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </li>
                             <li>
                                 <Link href="/privacy">Privacy</Link>
                             </li>
