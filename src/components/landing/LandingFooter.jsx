@@ -26,7 +26,7 @@ function LandingFooter() {
                 <div className="landing-footer__bar">
                     <p className="landing-footer__brand">© 2026 JCS</p>
 
-                    <nav aria-label="Account">
+                    <nav aria-label="Account" className="landing-footer__nav">
                         <ul className="landing-footer__links">
                             <li className="landing-footer__other">
                                 <span className="landing-footer__other-label">Other useful links:</span>
