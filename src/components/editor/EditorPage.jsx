@@ -69,7 +69,7 @@ const buildSnapshot = ({
  * DOCU: Build the texts of the confirmation dialog
  * @param {Object} action - Pending action shaped as { kind, id, templateId }
  * @param {Array} blocks - Current blocks
- * @returns {{title: string, message: string, confirmLabel: string, cancelLabel?: string}} - Dialog texts
+ * @returns {{title: string, message: string, confirmLabel: string, cancelLabel?: string, confirmationPhrase?: string}} - Dialog texts
  *
  */
 const getConfirmContent = (action, blocks) => {
@@ -87,6 +87,7 @@ const getConfirmContent = (action, blocks) => {
             message:
                 "The account, the page, and every uploaded file are deleted for good. The page link stops working right away. This cannot be undone.",
             confirmLabel: "Delete account",
+            confirmationPhrase: "DELETE MY ACCOUNT",
         };
     }
 

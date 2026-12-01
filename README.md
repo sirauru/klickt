@@ -102,7 +102,7 @@ Up to 30 blocks per page. Consecutive Project blocks share one Selected Work hea
 
 - Sign in with email or Google
 - Email confirmation supported
-- Account deletion from the account menu. The page and all uploaded files go with it
+- Account deletion from the account menu, confirmed by typing `DELETE MY ACCOUNT`. The page and all uploaded files go with it
 
 ## Routes
 
@@ -141,26 +141,16 @@ Signed-in visitors skip `/`, `/login`, and `/signup` and go straight to the dash
 
 Some usernames are reserved for the site, such as `login`, `admin`, and `support`.
 
-## Privacy and safety
+## SEO
 
-- Photos are re-encoded in the browser, which removes EXIF data such as GPS location
-- Uploaded PDFs are public to anyone with the file address, and blocked for search crawlers
-- PDF uploads are checked by type, size, and file signature, so a renamed file is rejected
-- Links allow only `http`, `https`, and `mailto`
-- Outside links on public pages open with `noopener`, `noreferrer`, `ugc`, and `nofollow`
-- Row Level Security limits every user to their own page, blocks, and files
-- Published pages are readable by anyone. Unpublished pages are readable only by the owner
-- Account deletion runs through a database function that removes only the signed-in account
-- Security headers on every route
-- No ads and no third-party analytics
-
-## Search and sharing
-
-- Server-rendered pages with title, description, canonical URL, and Open Graph tags
-- A share image for the landing page and for every published page
-- Sitemap that reads the database on each request, so new pages appear without a redeploy
-- Pages with no bio and no blocks are set to `noindex`
-- Structured data: `WebSite`, `Organization`, `FAQPage`, and `ProfilePage`
+| Item | Details |
+| --- | --- |
+| Page meta | Page titles and descriptions; canonical URLs on the homepage, published profiles, and privacy, terms, and support pages |
+| Social | Open Graph and Twitter card tags; generated 1200 x 630 share images for the landing page and published profiles |
+| Structured data | JSON-LD `WebSite`, `Organization`, and `FAQPage` on the landing page; `ProfilePage` on published pages |
+| Crawlers | `robots.txt` blocks the dashboard, API, auth, files, login, and signup; `sitemap.xml` is built per request with the homepage, legal and help pages, and up to 5,000 published profiles |
+| Noindex | Dashboard, login, signup, missing profiles, and published profiles with neither a bio nor blocks |
+| Security headers | `nosniff`, `strict-origin-when-cross-origin` referrer policy, `SAMEORIGIN` frame policy, and camera, microphone, and geolocation disabled |
 
 ## Built with
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./ConfirmDialog.css";
 
 /*
@@ -9,6 +9,7 @@ import "./ConfirmDialog.css";
  * @param {string} message - Details shown under the heading
  * @param {string} confirmLabel - Text of the confirm button
  * @param {string} cancelLabel - Text of the cancel button
+ * @param {string} confirmationPhrase - Text the user must enter before confirming
  * @param {boolean} isDanger - True to color the confirm button red
  * @param {Function} onConfirm - Called when the user confirms
  * @param {Function} onCancel - Called when the user cancels
@@ -19,6 +20,7 @@ function ConfirmDialog({
     message,
     confirmLabel,
     cancelLabel = "Cancel",
+    confirmationPhrase = "",
     isDanger = false,
     isWarning = false,
     names = [],
@@ -27,6 +29,8 @@ function ConfirmDialog({
     onCancel,
 }) {
     const dialogRef = useRef(null);
+    const cancelButtonRef = useRef(null);
+    const [confirmationValue, setConfirmationValue] = useState("");
 
     useEffect(() => {
         const dialog = dialogRef.current;
@@ -34,6 +38,7 @@ function ConfirmDialog({
         if (!dialog.open) {
             dialog.showModal();
         }
+        cancelButtonRef.current?.focus();
 
         return () => {
             if (dialog.open) {
@@ -41,6 +46,8 @@ function ConfirmDialog({
             }
         };
     }, []);
+
+    const isConfirmDisabled = Boolean(confirmationPhrase && confirmationValue !== confirmationPhrase);
 
     const handleCancelEvent = (event) => {
         event.preventDefault();
@@ -52,7 +59,9 @@ function ConfirmDialog({
             ref={dialogRef}
             className={`confirm ${isWarning ? "confirm--warning" : ""}`}
             aria-labelledby="confirm-title"
-            aria-describedby="confirm-message"
+            aria-describedby={
+                confirmationPhrase ? "confirm-message confirm-verification-label" : "confirm-message"
+            }
             onCancel={handleCancelEvent}
         >
             <div className="confirm__box">
@@ -75,13 +84,31 @@ function ConfirmDialog({
                     {message}
                 </p>
 
+                {confirmationPhrase && (
+                    <div className="confirm__verification">
+                        <label id="confirm-verification-label" className="confirm__verification-label" htmlFor="confirm-verification">
+                            To verify, please type <strong>{confirmationPhrase}</strong> below:
+                        </label>
+                        <input
+                            id="confirm-verification"
+                            className="confirm__verification-input"
+                            type="text"
+                            value={confirmationValue}
+                            autoComplete="off"
+                            spellCheck={false}
+                            onChange={(event) => setConfirmationValue(event.target.value)}
+                        />
+                    </div>
+                )}
+
                 <div className="confirm__actions">
-                    <button type="button" className="confirm__button" onClick={onCancel}>
+                    <button ref={cancelButtonRef} type="button" className="confirm__button" onClick={onCancel}>
                         {cancelLabel}
                     </button>
                     <button
                         type="button"
                         className={`confirm__button confirm__button--primary ${isDanger ? "confirm__button--danger" : ""} ${isWarning ? "confirm__button--warning" : ""}`}
+                        disabled={isConfirmDisabled}
                         onClick={onConfirm}
                     >
                         {confirmLabel}
